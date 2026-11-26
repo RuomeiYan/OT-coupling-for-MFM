@@ -65,19 +65,25 @@ at time $t$ with $\theta$ fixed.
 Under sufficient regularity this map is invertible, and the pushforward of
 $p_0$ by $\phi_1$ serves as a model for $\pi$. Flow matching (FM) fits
 $v_\theta$ to a velocity field $v_t$ that generates a prescribed
-probability path $p_t$. Conditional flow matching (CFM) constructs this
-path by averaging conditional paths $p_t(\cdot\mid y)$ over $y\sim\pi$.
-Draw $t\sim\mathrm{Unif}(0,1)$ and $Y\sim\pi$ independently, then draw
-$X_t$ from $p_t(\cdot\mid Y)$ at that time. The two objectives are
-\cite[Sec.~2, Eqs.~(4)--(5)]{cabezas}
-\begin{align}
+probability path $p_t$. Draw $t\sim\mathrm{Unif}(0,1)$ and sample
+$X_t$ from $p_t$ at that time. The FM objective is
+\cite[Sec.~2, Eq.~(4)]{cabezas}
+\begin{equation}
   \mathcal L(\theta)
-    &=\E_{t,X_t}\bigl[\|v_\theta(t,X_t)-v_t(X_t)\|^2\bigr],
-      \label{eq:fm-objective}\\
+  =\E_{t,X_t}\bigl[\|v_\theta(t,X_t)-v_t(X_t)\|^2\bigr].
+  \label{eq:fm-objective}
+\end{equation}
+
+Conditional flow matching (CFM) constructs this path by averaging
+conditional paths $p_t(\cdot\mid y)$ over $y\sim\pi$.
+Draw $t\sim\mathrm{Unif}(0,1)$ and $Y\sim\pi$ independently, then draw
+$X_t$ from $p_t(\cdot\mid Y)$ at that time. The CFM objective is
+\cite[Sec.~2, Eq.~(5)]{cabezas}
+\begin{equation}
   \mathcal J(\theta)
-    &=\E_{t,Y,X_t}\bigl[\|v_\theta(t,X_t)-v_t(X_t\mid Y)\|^2\bigr].
-      \label{eq:cfm-objective}
-\end{align}
+  =\E_{t,Y,X_t}\bigl[\|v_\theta(t,X_t)-v_t(X_t\mid Y)\|^2\bigr].
+  \label{eq:cfm-objective}
+\end{equation}
 The marginal velocity $v_t(x)$ is the conditional mean of
 $v_t(x\mid Y)$ given $X_t=x$ at time $t$. The regression targets
 $v_t(X_t\mid Y)$ are available from the chosen conditional path, and
