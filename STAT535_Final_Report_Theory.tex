@@ -63,58 +63,64 @@ at time $t$ with $\theta$ fixed.
   \label{eq:flow}
 \end{equation}
 Under sufficient regularity this map is invertible, and the pushforward of
-$p_0$ by $\phi_1$ serves as a model for $\pi$. Flow matching (FM) fits the
-vector field by regression along a prescribed probability path. The
-marginal velocity at a given location is generally intractable. Conditional
-flow matching (CFM) instead regresses on a velocity known for each sampled
-path. Its conditional mean given the time and location is the marginal
-velocity, so the two population losses differ by a term independent of
-$\theta$ \cite{lipman,cabezas}.
+$p_0$ by $\phi_1$ serves as a model for $\pi$. Flow matching (FM) fits
+$v_\theta$ to a velocity field $v_t$ that generates a prescribed
+probability path $p_t$. Conditional flow matching (CFM) constructs this
+path by averaging conditional paths $p_t(\cdot\mid y)$ over $y\sim\pi$.
+Draw $t\sim\mathrm{Unif}(0,1)$ and $Y\sim\pi$ independently, then draw
+$X_t$ from $p_t(\cdot\mid Y)$ at that time. The two objectives are
+\cite[Sec.~2, Eqs.~(4)--(5)]{cabezas}
+\begin{align*}
+  \mathcal L(\theta)
+    &=\E_{t,X_t}\bigl[\|v_\theta(t,X_t)-v_t(X_t)\|^2\bigr],\\
+  \mathcal J(\theta)
+    &=\E_{t,Y,X_t}\bigl[\|v_\theta(t,X_t)-v_t(X_t\mid Y)\|^2\bigr].
+\end{align*}
+The marginal velocity $v_t(x)$ is the conditional mean of
+$v_t(x\mid Y)$ given $X_t=x$ at time $t$. The regression targets
+$v_t(X_t\mid Y)$ are available from the chosen conditional path, and
+the two objectives differ by a term independent of $\theta$
+\cite{lipman}.
 
-In the Gaussian construction used by Cabezas et al.\ \cite[Sec.~2]{cabezas},
-$Z\sim p_0=\Normal(0,I_d)$ and $Y\sim\pi$ are drawn independently.
-For independent $t\sim\mathrm{Unif}(0,1)$ and $a=1-\sigma_{\min}$, where
-$0\leq\sigma_{\min}<1$ is a small terminal scale, define
+Both couplings in our theoretical comparison use the conditional Gaussian
+path adopted by Cabezas et al.~\cite[Sec.~2]{cabezas}. In the original
+construction, $Z\sim p_0=\Normal(0,I_d)$ and $Y\sim\pi$ are independent.
+For $a=1-\sigma_{\min}$, where $0\leq\sigma_{\min}<1$ is a small terminal
+scale, the interpolated state and its velocity are
 \begin{equation}
-  X_t=(1-at)Z+tY,\qquad U=Y-aZ,\qquad
-  \mathcal J(\theta)=\E\bigl[\|v_\theta(t,X_t)-U\|^2\bigr].
+  X_t=(1-at)Z+tY,\qquad U=Y-aZ.
   \label{eq:cfm}
 \end{equation}
 Conditional on $Y=y$, the path is Gaussian with mean $ty$ and
 standard deviation $1-at$ in each coordinate. For $t<1$ its velocity at
-$x$ is $(y-ax)/(1-at)$, which equals $U$ at $x=X_t$. The path begins at
-$Z$ and ends at $Y+\sigma_{\min}Z$, giving a smoothed target when
+$x$ is $(y-ax)/(1-at)$, which equals $U$ at $x=X_t$.
+
+The path begins at $Z$ and ends at $Y+\sigma_{\min}Z$, giving a smoothed target when
 $\sigma_{\min}>0$. The regression uses draws of $(t,X_t,U)$ computed
 directly from the endpoints, so a training update requires no ODE solve.
 
-\newpage
+Cabezas et al.\ call this interpolation given $Y$ a conditional OT path.
+Minibatch optimal transport (OT) acts earlier by choosing which reference
+draw is paired with which endpoint \cite{tong,pooladian}. MFM trains its
+flow on MCMC states. Our variant uses the same source of training states
+and applies minibatch OT to their pairing.
+
 \section{Markovian flow matching}
 
-In a sampling problem, direct draws of $Y$ are unavailable. MFM estimates
-\eqref{eq:cfm} with the current particles from an ensemble of Markov chains
-\cite[Sec.~3, Alg.~1]{cabezas}. The chains start from a tractable density
-$\pi_0$ and move through tempered targets
-$\pi_\beta(x)\propto\pi_0(x)^{1-\beta}\widetilde\pi(x)^\beta$,
-where $\beta$ increases from $0$ to $1$. Given $B$ current particles $y_i$
-at temperature $\beta$, MFM uses the incremental importance weights
-$w_i(b)=[\widetilde\pi(y_i)/\pi_0(y_i)]^{b-\beta}$ for a candidate
-temperature $b$. It chooses the largest $b\in[\beta,1]$ for which the
-relative effective sample size
-$(\sum_i w_i(b))^2/(B\sum_i w_i(b)^2)$ meets the threshold.
-This schedule helps the chains explore separated modes as the target
-becomes more concentrated. The temperature $\beta$ indexes the sampling
-targets, and $t$ is the time variable inside a flow.
+We assume that $\widetilde\pi$ can be evaluated pointwise and that direct
+draws from $\pi$ are unavailable. Metropolis--Hastings (MH) can use
+$\widetilde\pi$ because the normalizing constant cancels in the acceptance
+ratio. Local moves can struggle to cross between separated modes, motivating
+the addition of a flow-informed proposal \cite[Sec.~3]{cabezas}.
 
-MFM uses $k_Q$ local Metropolis-adjusted Langevin (MALA) steps before
-each flow-informed move. At temperature $\beta$, MALA proposes
-$\Normal(x+h\nabla\log\pi_\beta(x),2hI_d)$ from $x$, where $h>0$ is the
-step size, and applies a Metropolis--Hastings (MH) correction. For the
-flow-informed step, let $T=\phi_1$ be the current CNF and set $z=T^{-1}(x)$.
-The algorithm proposes $z'\sim\Normal(z,s^2I_d)$ with $s>0$ and maps it
-to $y=T(z')$.
-The pullback density in the reference space is proportional to
-$\pi_\beta(T(z))|\det DT(z)|$. Since the latent random walk is symmetric,
-the acceptance probability in Appendix~A of \cite{cabezas} can be written as
+\paragraph{Flow-informed proposal.}
+Let $T=\phi_1$ be the current CNF and $\pi_\beta$ the current sampling
+target, with $\pi_1=\pi$. Map the current state $x$ to $z=T^{-1}(x)$,
+propose $z'\sim\Normal(z,s^2I_d)$ for a step scale $s>0$, and map the
+proposal back to $y=T(z')$. The MH correction in reference space targets the
+pullback density proportional to $\pi_\beta(T(z))|\det DT(z)|$.
+The latent random walk is symmetric, so the acceptance probability and
+log-Jacobian are \cite[Sec.~3.1 and App.~A]{cabezas}
 \begin{align}
   \alpha_\beta(x,y)
    &=\min\left\{1,
@@ -124,37 +130,90 @@ the acceptance probability in Appendix~A of \cite{cabezas} can be written as
   \log\lvert\det DT(z)\rvert
    &=\int_0^1\nabla\cdot v_\theta(t,\phi_t(z))\,dt. \notag
 \end{align}
-After each particle move, MFM pairs the new states with fresh independent
-reference draws and takes a gradient step on the empirical CFM loss.
-The updated flow then informs subsequent proposals.
+If $T$ approximately transports $p_0$ to $\pi_\beta$, the pullback is
+close to $p_0$. A step of ordinary size in reference space can then propose
+a move between regions that are far apart in target space.
+
+\paragraph{Sampling.}
+Each iteration applies one kernel to all $N$ chains at the current
+temperature. MFM takes $k_Q$ local Metropolis-adjusted Langevin (MALA)
+steps before attempting a global flow-informed move. At temperature
+$\beta$, MALA proposes $\Normal(x+h\nabla\log\pi_\beta(x),2hI_d)$ from $x$,
+where $h>0$ is the step size, and applies its own MH correction.
+
+\paragraph{Training.}
+MFM starts the chains from a tractable density $\pi_0$ and uses adaptive
+annealing, starting at $\beta_0=0$ and moving toward $\beta=1$ through
+$\pi_\beta(x)\propto\pi_0(x)^{1-\beta}\widetilde\pi(x)^\beta$.
+Before the move at iteration $k$, it chooses the largest new temperature
+$\beta_k\leq 1$ at which the relative effective sample size of the
+incremental weights on the previous particles meets the chosen threshold.
+This temperature-selection method is also used in sequential Monte Carlo
+\cite[Sec.~3.2]{cabezas}. Gradual tempering can help the chains discover
+separated modes. A mode missed by the chains contributes no training
+endpoints to the flow. The annealing base $\pi_0$ serves a different role
+from the CNF reference $p_0$. In the four-Gaussian JAX experiment,
+$\pi_0=\Normal(0,16^2I_2)$ and $p_0=\Normal(0,I_2)$.
+
+\begin{samepage}
+After moving the chains at temperature $\beta_k$, set $y_i=x_k^i$ for
+$i=1,\ldots,N$. Draw fresh independent $z_i\sim p_0$ and
+$t_i\sim\mathrm{Unif}(0,1)$, independently of the current particles.
+Original MFM pairs $z_i$ with $y_i$ and takes an optimizer step on the
+empirical CFM loss \cite[Eq.~(15)]{cabezas}
+\[
+  \widehat{\mathcal J}_{\mathrm{MFM}}(\theta)
+  =\frac1N\sum_{i=1}^N
+     \bigl\|v_\theta\bigl(t_i,(1-at_i)z_i+t_i y_i\bigr)
+               -(y_i-az_i)\bigr\|^2.
+\]
+The resulting flow informs later global moves. The temperature $\beta$
+indexes the sampling targets, and $t$ is the time variable inside a flow.
+\par
+\end{samepage}
 
 \section{Minibatch optimal transport}
 
 A coupling specifies a joint law for the source and target endpoints
-with prescribed marginals. For equal-size batches $\{z_i\}_{i=1}^B$ and
-$\{y_j\}_{j=1}^B$ with uniform weights, squared-Euclidean optimal
-transport (OT) has an optimal plan supported on a permutation. We obtain
-it by solving the linear assignment problem
+with prescribed marginals. The OT assignment uses the same two batches
+as the baseline loss, with fresh reference draws $\{z_i\}_{i=1}^N$ and
+current MCMC states $\{y_j\}_{j=1}^N$. The MCMC states may be dependent. For the two
+uniformly weighted empirical distributions, squared-Euclidean OT has
+an optimal plan supported on a permutation. We solve
 \begin{equation}
-  \tau^\star\in\operatorname*{arg\,min}_{\tau\in S_B}
-  \frac1B\sum_{i=1}^B\|z_i-y_{\tau(i)}\|^2,
+  \tau^\star\in\operatorname*{arg\,min}_{\tau\in S_N}
+  \frac1N\sum_{i=1}^N\|z_i-y_{\tau(i)}\|^2,
   \label{eq:assignment}
 \end{equation}
-where $S_B$ is the set of permutations of $\{1,\ldots,B\}$. Each point is
-used once, preserving both empirical marginals even when the MCMC
-particles are dependent. The assignment is optimal for the two realized
-batches. A population OT plan would minimize expected cost over couplings
-of the underlying distributions. Minibatch coupling has been used to
-train CNFs for generative modeling \cite{tong,pooladian}. The
-\emph{conditional OT path} in original MFM refers to the interpolation
-given $Y=y$. The assignment in \eqref{eq:assignment} specifies which $Z$
-is paired with which $Y$ before interpolation.
+where $S_N$ is the set of permutations of $\{1,\ldots,N\}$. Training
+on the matched endpoints gives the empirical loss
+\begin{equation}
+  \widehat{\mathcal J}_{\mathrm{OT}}(\theta)
+  =\frac1N\sum_{i=1}^N
+     \bigl\|v_\theta\bigl(t_i,(1-at_i)z_i+t_i y_{\tau^\star(i)}\bigr)
+               -(y_{\tau^\star(i)}-az_i)\bigr\|^2.
+  \label{eq:otupdate}
+\end{equation}
+Relative to $\widehat{\mathcal J}_{\mathrm{MFM}}$, the only substitution
+is $y_i\mapsto y_{\tau^\star(i)}$ in both the interpolated state and the
+velocity target. Each endpoint is used once, so both empirical marginals
+are preserved. The assignment is optimal for these realized batches.
+A population OT plan would minimize the expected cost over couplings
+of the underlying distributions.
 
-\newpage
 \section{OT-coupled Markovian flow matching}
 
-Algorithm~\ref{alg:ot-mfm} adapts Algorithm~1 of Cabezas et al.~\cite{cabezas}.
-Equations (16) and (17) refer to their paper.
+At training iteration $k$, take the current MCMC states as the target
+batch and draw an equally sized reference batch independently from $p_0$.
+Solve \eqref{eq:assignment} on these batches, draw $t_i$ independently
+and uniformly on $[0,1]$, and take an optimizer step on \eqref{eq:otupdate}.
+The optimizer treats the endpoints and assignment as fixed during the
+gradient step. The independent-pairing control uses $\tau(i)=i$, so each
+reference draw is independent of its paired MCMC state. Both arms use the
+same interpolation, network architecture, MALA steps, and latent random-walk
+rule. When $\sigma_{\min}>0$, the terminal path law is that of
+$Y+\sigma_{\min}Z$ under the chosen pairing, so the smoothing can depend
+on the coupling.
 
 \begingroup
 \setlength{\intextsep}{0.55\baselineskip}
@@ -175,7 +234,7 @@ Equations (16) and (17) refer to their paper.
         \textit{(update annealing temperature)}
       \State $\pi_k=\text{solve (16)}$ \textit{(update annealing density)}
     \EndIf
-    \If{$k\bmod k_Q+1=0$}
+    \If{$k\bmod (k_Q+1)=0$}
       \State $x_k^i\sim P(x_{k-1}^i,\cdot\,;\pi_k,\theta_{k-1})$ for $i=1,\ldots,N$
         \textit{(flow-informed Markov transition)}.
     \Else
@@ -192,36 +251,23 @@ Equations (16) and (17) refer to their paper.
 \end{algorithmic}
 \end{algorithm}
 \endgroup
+Algorithm~\ref{alg:ot-mfm} adapts Algorithm~1 of Cabezas et al.~\cite{cabezas}.
+Equations (16) and (17) in the pseudocode refer to their paper.
 
-At training iteration $k$, take the current MCMC states as the target
-batch and draw an equally sized reference batch independently from $p_0$.
-Algorithm~\ref{alg:ot-mfm} uses all $N$ particles, so $B=N$. Solve
-\eqref{eq:assignment}, draw $t_i$ independently and uniformly on $[0,1]$,
-and take an optimizer step on
-\begin{equation}
-  \widehat{\mathcal J}_{\mathrm{OT}}(\theta)
-  =\frac1B\sum_{i=1}^B
-      \left\|
-        v_\theta\bigl(t_i,(1-at_i)z_i+t_i y_{\tau^\star(i)}\bigr)
-        -\bigl(y_{\tau^\star(i)}-az_i\bigr)
-      \right\|^2.
-  \label{eq:otupdate}
-\end{equation}
-The optimizer treats the endpoints and assignment as fixed during the
-gradient step. The independent-pairing control uses $\tau(i)=i$, so each
-reference draw is independent of its paired MCMC state. Both arms use the
-same interpolation, network architecture, MALA steps, and latent random-walk
-rule. When $\sigma_{\min}>0$, the terminal path law is that of
-$Y+\sigma_{\min}Z$ under the chosen pairing, so the smoothing can depend
-on the coupling.
-
-For a fixed pair of batches the difference
-$\sum_i\|y_{\tau(i)}-az_i\|^2-a\sum_i\|y_{\tau(i)}-z_i\|^2$
-is independent of $\tau$. Expanding the squares cancels the cross terms,
-and $\sum_i\|y_{\tau(i)}\|^2$ is fixed. Since $a>0$, \eqref{eq:assignment}
-also minimizes the sum of squared target velocities in \eqref{eq:otupdate}.
-Whether these smaller training velocities reduce the work of solving
-the learned ODE or improve mixing remains an empirical question.
+For fixed endpoint batches, let $C_\tau=\sum_i\|y_{\tau(i)}-z_i\|^2$
+be the assignment cost and $V_\tau=\sum_i\|y_{\tau(i)}-az_i\|^2$ the sum
+of squared velocity targets. Expanding the squares gives
+\[
+  V_\tau-aC_\tau
+  =(1-a)\sum_{i=1}^N\|y_i\|^2+(a^2-a)\sum_{i=1}^N\|z_i\|^2.
+\]
+The right-hand side is fixed across permutations. Since $a>0$,
+\eqref{eq:assignment} also minimizes $V_\tau$ on the same batches.
+Pairing also changes which velocities the network sees at intermediate
+states, and can therefore change the conditional mean velocity it learns.
+A simpler learned field could reduce the work of integrating the forward
+and inverse ODEs. A better match between the flow and the target could
+also make the global proposal more effective.
 
 For production sampling, we freeze the trained flow and set $\beta=1$.
 With exact flow and Jacobian evaluation, \eqref{eq:accept} is MH on
@@ -232,9 +278,12 @@ invertible fitted flow, including one trained on dependent particles.
 
 We use a fixed-bank comparison to isolate pairing on shared MCMC training
 data and an online comparison to measure its effect when the fitted flow
-influences subsequent training particles. The timing comparison includes
-setup, flow training (including assignment), and sampling.
+influences subsequent training particles. We assess ODE steps per global
+proposal, global acceptance, mode switching, and effective sample size
+per total second. The timing comparison includes setup, flow training
+(including assignment), and sampling.
 
+\clearpage
 \begin{thebibliography}{9}
 \small
 \setlength{\itemsep}{0.1em}
