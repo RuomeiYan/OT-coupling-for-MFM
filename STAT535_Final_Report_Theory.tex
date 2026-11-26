@@ -1,0 +1,264 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Optimal-Transport Coupling for Markovian Flow Matching},
+  pdfauthor={Mohan Li and Ruomei Yan},
+  pdfsubject={STAT 535 final project}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\raggedbottom
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Normal}{\mathcal{N}}
+
+% Compile twice with pdflatex STAT535_Final_Report_Theory.tex.
+% Insert the experimental sections before the bibliography and adjust the
+% page breaks when assembling the full report.
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Optimal-Transport Coupling for\\[2pt]
+  Markovian Flow Matching}\par
+  \vspace{0.55em}
+  {\large Mohan Li \quad and \quad Ruomei Yan}\par
+  STAT 535 Final Project
+\end{center}
+
+\begin{abstract}
+Markovian flow matching (MFM) learns a continuous normalizing flow from
+Markov chain Monte Carlo (MCMC) samples and uses the flow to construct
+nonlocal proposals. We study whether pairing reference draws with MCMC
+particles by minibatch optimal transport improves sampling efficiency.
+At each training update we solve a squared-distance assignment and use the
+matched pairs in the conditional flow-matching loss. The assignment
+preserves the two empirical endpoint distributions and minimizes the
+sum of squared target velocities over permutations for the shared
+interpolation. Once
+the flow is frozen, the Metropolis--Hastings correction gives a
+target-invariant sampling kernel under exact flow evaluation. A fixed-bank
+comparison isolates pairing on shared MCMC data, and an online comparison
+allows the learned flow to influence later particles. We measure ordinary
+differential equation (ODE) solver work and effective sample size per total
+second, including setup, training with assignment, and sampling.
+\end{abstract}
+
+\section{Flow matching}
+
+Let $\pi(x)\propto\widetilde\pi(x)$ be a target density on $\R^d$, with
+$\widetilde\pi$ evaluable and its normalizing constant unknown. A continuous
+normalizing flow (CNF) transports a simple reference density $p_0$ through
+a time-dependent vector field $v_\theta$. Write $\phi_t$ for the solution map
+at time $t$ with $\theta$ fixed.
+\begin{equation}
+  \frac{d}{dt}\phi_t(z)=v_\theta(t,\phi_t(z)),\qquad
+  \phi_0(z)=z,\qquad t\in[0,1].
+  \label{eq:flow}
+\end{equation}
+Under sufficient regularity this map is invertible, and the pushforward of
+$p_0$ by $\phi_1$ serves as a model for $\pi$. Flow matching (FM) fits the
+vector field by regression along a prescribed probability path. The
+marginal velocity at a given location is generally intractable. Conditional
+flow matching (CFM) instead regresses on a velocity known for each sampled
+path. Its conditional mean given the time and location is the marginal
+velocity, so the two population losses differ by a term independent of
+$\theta$ \cite{lipman,cabezas}.
+
+In the Gaussian construction used by Cabezas et al.\ \cite[Sec.~2]{cabezas},
+$Z\sim p_0=\Normal(0,I_d)$ and $Y\sim\pi$ are drawn independently.
+For independent $t\sim\mathrm{Unif}(0,1)$ and $a=1-\sigma_{\min}$, where
+$0\leq\sigma_{\min}<1$ is a small terminal scale, define
+\begin{equation}
+  X_t=(1-at)Z+tY,\qquad U=Y-aZ,\qquad
+  \mathcal J(\theta)=\E\bigl[\|v_\theta(t,X_t)-U\|^2\bigr].
+  \label{eq:cfm}
+\end{equation}
+Conditional on $Y=y$, the path is Gaussian with mean $ty$ and
+standard deviation $1-at$ in each coordinate. For $t<1$ its velocity at
+$x$ is $(y-ax)/(1-at)$, which equals $U$ at $x=X_t$. The path begins at
+$Z$ and ends at $Y+\sigma_{\min}Z$, giving a smoothed target when
+$\sigma_{\min}>0$. The regression uses draws of $(t,X_t,U)$ computed
+directly from the endpoints, so a training update requires no ODE solve.
+
+\newpage
+\section{Markovian flow matching}
+
+In a sampling problem, direct draws of $Y$ are unavailable. MFM estimates
+\eqref{eq:cfm} with the current particles from an ensemble of Markov chains
+\cite[Sec.~3, Alg.~1]{cabezas}. The chains start from a tractable density
+$\pi_0$ and move through tempered targets
+$\pi_\beta(x)\propto\pi_0(x)^{1-\beta}\widetilde\pi(x)^\beta$,
+where $\beta$ increases from $0$ to $1$. Given $B$ current particles $y_i$
+at temperature $\beta$, MFM uses the incremental importance weights
+$w_i(b)=[\widetilde\pi(y_i)/\pi_0(y_i)]^{b-\beta}$ for a candidate
+temperature $b$. It chooses the largest $b\in[\beta,1]$ for which the
+relative effective sample size
+$(\sum_i w_i(b))^2/(B\sum_i w_i(b)^2)$ meets the threshold.
+This schedule helps the chains explore separated modes as the target
+becomes more concentrated. The temperature $\beta$ indexes the sampling
+targets, and $t$ is the time variable inside a flow.
+
+MFM uses $k_Q$ local Metropolis-adjusted Langevin (MALA) steps before
+each flow-informed move. At temperature $\beta$, MALA proposes
+$\Normal(x+h\nabla\log\pi_\beta(x),2hI_d)$ from $x$, where $h>0$ is the
+step size, and applies a Metropolis--Hastings (MH) correction. For the
+flow-informed step, let $T=\phi_1$ be the current CNF and set $z=T^{-1}(x)$.
+The algorithm proposes $z'\sim\Normal(z,s^2I_d)$ with $s>0$ and maps it
+to $y=T(z')$.
+The pullback density in the reference space is proportional to
+$\pi_\beta(T(z))|\det DT(z)|$. Since the latent random walk is symmetric,
+the acceptance probability in Appendix~A of \cite{cabezas} can be written as
+\begin{align}
+  \alpha_\beta(x,y)
+   &=\min\left\{1,
+     \frac{\pi_\beta(y)\,\lvert\det DT(z')\rvert}
+          {\pi_\beta(x)\,\lvert\det DT(z)\rvert}
+   \right\}, \label{eq:accept}\\
+  \log\lvert\det DT(z)\rvert
+   &=\int_0^1\nabla\cdot v_\theta(t,\phi_t(z))\,dt. \notag
+\end{align}
+After each particle move, MFM pairs the new states with fresh independent
+reference draws and takes a gradient step on the empirical CFM loss.
+The updated flow then informs subsequent proposals.
+
+\section{Minibatch optimal transport}
+
+A coupling specifies a joint law for the source and target endpoints
+with prescribed marginals. For equal-size batches $\{z_i\}_{i=1}^B$ and
+$\{y_j\}_{j=1}^B$ with uniform weights, squared-Euclidean optimal
+transport (OT) has an optimal plan supported on a permutation. We obtain
+it by solving the linear assignment problem
+\begin{equation}
+  \tau^\star\in\operatorname*{arg\,min}_{\tau\in S_B}
+  \frac1B\sum_{i=1}^B\|z_i-y_{\tau(i)}\|^2,
+  \label{eq:assignment}
+\end{equation}
+where $S_B$ is the set of permutations of $\{1,\ldots,B\}$. Each point is
+used once, preserving both empirical marginals even when the MCMC
+particles are dependent. The assignment is optimal for the two realized
+batches. A population OT plan would minimize expected cost over couplings
+of the underlying distributions. Minibatch coupling has been used to
+train CNFs for generative modeling \cite{tong,pooladian}. The
+\emph{conditional OT path} in original MFM refers to the interpolation
+given $Y=y$. The assignment in \eqref{eq:assignment} specifies which $Z$
+is paired with which $Y$ before interpolation.
+
+\newpage
+\section{OT-coupled Markovian flow matching}
+
+Algorithm~\ref{alg:ot-mfm} adapts Algorithm~1 of Cabezas et al.~\cite{cabezas}.
+Equations (16) and (17) refer to their paper.
+
+\begingroup
+\setlength{\intextsep}{0.55\baselineskip}
+\begin{algorithm}[H]
+\caption{OT-coupled MFM}
+\label{alg:ot-mfm}
+\small
+\begin{algorithmic}[1]
+  \State \textbf{Input:} target $\pi$, base $\pi_0$, vector field $v_t^\theta$, reference
+    $p_0$, concentration $\sigma_{\min}$, initial parameters $\theta_0$, target ESS fraction
+    $\alpha$, iterations $K$, number of particles $N$, local kernel $Q$, flow-informed kernel
+    $P$, MCMC steps per resampling step $k_Q$, step sizes $\varepsilon_{1:K}$.
+  \State \textbf{Output:} flow-network parameters $\theta_K$
+  \State Sample $x_0^i\sim\pi_0$ for $i=1,\ldots,N$ \textit{(initialize samples)}
+  \For{$k=1:K$}
+    \If{$\beta_{k-1}<1$}
+      \State $\beta_k=\text{solve (17) for } \beta_{k-1}<\beta\leq 1$
+        \textit{(update annealing temperature)}
+      \State $\pi_k=\text{solve (16)}$ \textit{(update annealing density)}
+    \EndIf
+    \If{$k\bmod k_Q+1=0$}
+      \State $x_k^i\sim P(x_{k-1}^i,\cdot\,;\pi_k,\theta_{k-1})$ for $i=1,\ldots,N$
+        \textit{(flow-informed Markov transition)}.
+    \Else
+      \State $x_k^i\sim Q(x_{k-1}^i,\cdot\,;\pi_k)$ for $i=1,\ldots,N$
+        \textit{(local Markov transition)}.
+    \EndIf
+    \State Draw $z_i\sim p_0$ and $t_i\sim\mathrm{Unif}(0,1)$ independently for $i=1,\ldots,N$
+      \textit{(draw training inputs)}
+    \State Set $y_i=x_k^i$ and solve \eqref{eq:assignment} for $\tau^\star$
+      \textit{(match endpoints)}
+    \State With pairs fixed, take an optimizer step of size $\varepsilon_k$ to minimize \eqref{eq:otupdate}
+      \textit{(update $\theta_k$)}
+  \EndFor
+\end{algorithmic}
+\end{algorithm}
+\endgroup
+
+At training iteration $k$, take the current MCMC states as the target
+batch and draw an equally sized reference batch independently from $p_0$.
+Algorithm~\ref{alg:ot-mfm} uses all $N$ particles, so $B=N$. Solve
+\eqref{eq:assignment}, draw $t_i$ independently and uniformly on $[0,1]$,
+and take an optimizer step on
+\begin{equation}
+  \widehat{\mathcal J}_{\mathrm{OT}}(\theta)
+  =\frac1B\sum_{i=1}^B
+      \left\|
+        v_\theta\bigl(t_i,(1-at_i)z_i+t_i y_{\tau^\star(i)}\bigr)
+        -\bigl(y_{\tau^\star(i)}-az_i\bigr)
+      \right\|^2.
+  \label{eq:otupdate}
+\end{equation}
+The optimizer treats the endpoints and assignment as fixed during the
+gradient step. The independent-pairing control uses $\tau(i)=i$, so each
+reference draw is independent of its paired MCMC state. Both arms use the
+same interpolation, network architecture, MALA steps, and latent random-walk
+rule. When $\sigma_{\min}>0$, the terminal path law is that of
+$Y+\sigma_{\min}Z$ under the chosen pairing, so the smoothing can depend
+on the coupling.
+
+For a fixed pair of batches the difference
+$\sum_i\|y_{\tau(i)}-az_i\|^2-a\sum_i\|y_{\tau(i)}-z_i\|^2$
+is independent of $\tau$. Expanding the squares cancels the cross terms,
+and $\sum_i\|y_{\tau(i)}\|^2$ is fixed. Since $a>0$, \eqref{eq:assignment}
+also minimizes the sum of squared target velocities in \eqref{eq:otupdate}.
+Whether these smaller training velocities reduce the work of solving
+the learned ODE or improve mixing remains an empirical question.
+
+For production sampling, we freeze the trained flow and set $\beta=1$.
+With exact flow and Jacobian evaluation, \eqref{eq:accept} is MH on
+the pullback of $\pi$, so mapping the transition back by $T$ gives
+a $\pi$-invariant kernel. The MALA kernel also preserves $\pi$, and
+their composition preserves $\pi$. This argument applies to any fixed
+invertible fitted flow, including one trained on dependent particles.
+
+We use a fixed-bank comparison to isolate pairing on shared MCMC training
+data and an online comparison to measure its effect when the fitted flow
+influences subsequent training particles. The timing comparison includes
+setup, flow training (including assignment), and sampling.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{0.1em}
+\bibitem{lipman}
+Y.~Lipman, R.~T.~Q.~Chen, H.~Ben-Hamu, M.~Nickel, and M.~Le.
+\newblock Flow matching for generative modeling.
+\newblock \emph{ICLR}, 2023. \href{https://openreview.net/pdf?id=PqvMRDCJT9t}{OpenReview}.
+
+\bibitem{cabezas}
+A.~Cabezas, L.~Sharrock, and C.~Nemeth.
+\newblock Markovian flow matching: Accelerating MCMC with continuous normalizing flows.
+\newblock \emph{NeurIPS}, 2024. \href{https://proceedings.neurips.cc/paper_files/paper/2024/hash/bcd11db0b26d8fc2266b91d3ff982ed1-Abstract-Conference.html}{Proceedings}.
+
+\bibitem{tong}
+A.~Tong, K.~Fatras, N.~Malkin, G.~Huguet, Y.~Zhang, J.~Rector-Brooks,
+G.~Wolf, and Y.~Bengio.
+\newblock Improving and generalizing flow-based generative models with minibatch optimal transport.
+\newblock \emph{Transactions on Machine Learning Research}, 2024.
+\href{https://arxiv.org/abs/2302.00482}{arXiv}.
+
+\bibitem{pooladian}
+A.-A.~Pooladian, H.~Ben-Hamu, C.~Domingo-Enrich, B.~Amos, Y.~Lipman,
+and R.~T.~Q.~Chen.
+\newblock Multisample flow matching: Straightening flows with minibatch couplings.
+\newblock \emph{ICML}, 2023. \href{https://proceedings.mlr.press/v202/pooladian23a.html}{Proceedings}.
+\end{thebibliography}
+\end{document}
