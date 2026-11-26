@@ -70,12 +70,14 @@ path by averaging conditional paths $p_t(\cdot\mid y)$ over $y\sim\pi$.
 Draw $t\sim\mathrm{Unif}(0,1)$ and $Y\sim\pi$ independently, then draw
 $X_t$ from $p_t(\cdot\mid Y)$ at that time. The two objectives are
 \cite[Sec.~2, Eqs.~(4)--(5)]{cabezas}
-\begin{align*}
+\begin{align}
   \mathcal L(\theta)
-    &=\E_{t,X_t}\bigl[\|v_\theta(t,X_t)-v_t(X_t)\|^2\bigr],\\
+    &=\E_{t,X_t}\bigl[\|v_\theta(t,X_t)-v_t(X_t)\|^2\bigr],
+      \label{eq:fm-objective}\\
   \mathcal J(\theta)
     &=\E_{t,Y,X_t}\bigl[\|v_\theta(t,X_t)-v_t(X_t\mid Y)\|^2\bigr].
-\end{align*}
+      \label{eq:cfm-objective}
+\end{align}
 The marginal velocity $v_t(x)$ is the conditional mean of
 $v_t(x\mid Y)$ given $X_t=x$ at time $t$. The regression targets
 $v_t(X_t\mid Y)$ are available from the chosen conditional path, and
@@ -128,7 +130,7 @@ log-Jacobian are \cite[Sec.~3.1 and App.~A]{cabezas}
           {\pi_\beta(x)\,\lvert\det DT(z)\rvert}
    \right\}, \label{eq:accept}\\
   \log\lvert\det DT(z)\rvert
-   &=\int_0^1\nabla\cdot v_\theta(t,\phi_t(z))\,dt. \notag
+   &=\int_0^1\nabla\cdot v_\theta(t,\phi_t(z))\,dt. \label{eq:log-jacobian}
 \end{align}
 If $T$ approximately transports $p_0$ to $\pi_\beta$, the pullback is
 close to $p_0$. A step of ordinary size in reference space can then propose
@@ -161,12 +163,13 @@ $i=1,\ldots,N$. Draw fresh independent $z_i\sim p_0$ and
 $t_i\sim\mathrm{Unif}(0,1)$, independently of the current particles.
 Original MFM pairs $z_i$ with $y_i$ and takes an optimizer step on the
 empirical CFM loss \cite[Eq.~(15)]{cabezas}
-\[
+\begin{equation}
   \widehat{\mathcal J}_{\mathrm{MFM}}(\theta)
   =\frac1N\sum_{i=1}^N
      \bigl\|v_\theta\bigl(t_i,(1-at_i)z_i+t_i y_i\bigr)
                -(y_i-az_i)\bigr\|^2.
-\]
+  \label{eq:mfm-objective}
+\end{equation}
 The resulting flow informs later global moves. The temperature $\beta$
 indexes the sampling targets, and $t$ is the time variable inside a flow.
 \par
@@ -194,7 +197,7 @@ on the matched endpoints gives the empirical loss
                -(y_{\tau^\star(i)}-az_i)\bigr\|^2.
   \label{eq:otupdate}
 \end{equation}
-Relative to $\widehat{\mathcal J}_{\mathrm{MFM}}$, the only substitution
+Relative to the baseline loss \eqref{eq:mfm-objective}, the only substitution
 is $y_i\mapsto y_{\tau^\star(i)}$ in both the interpolated state and the
 velocity target. Each endpoint is used once, so both empirical marginals
 are preserved. The assignment is optimal for these realized batches.
@@ -257,11 +260,13 @@ Equations (16) and (17) in the pseudocode refer to their paper.
 For fixed endpoint batches, let $C_\tau=\sum_i\|y_{\tau(i)}-z_i\|^2$
 be the assignment cost and $V_\tau=\sum_i\|y_{\tau(i)}-az_i\|^2$ the sum
 of squared velocity targets. Expanding the squares gives
-\[
+\begin{equation}
   V_\tau-aC_\tau
   =(1-a)\sum_{i=1}^N\|y_i\|^2+(a^2-a)\sum_{i=1}^N\|z_i\|^2.
-\]
-The right-hand side is fixed across permutations. Since $a>0$,
+  \label{eq:velocity-cost}
+\end{equation}
+The right-hand side of \eqref{eq:velocity-cost} is fixed across permutations.
+Since $a>0$,
 \eqref{eq:assignment} also minimizes $V_\tau$ on the same batches.
 Pairing also changes which velocities the network sees at intermediate
 states, and can therefore change the conditional mean velocity it learns.
