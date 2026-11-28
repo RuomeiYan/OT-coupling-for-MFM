@@ -1,8 +1,0 @@
-{
-  "quick": false,
-  "jax_platforms": "cpu",
-  "production_draws": 0,
-  "production_burn": 0,
-  "upstream_commit": "d2c69c062e2cad32287b034d48d3f47e6fdf79be",
-  "ot_entry_sha256": "411f3eef954eec9b1d20791973de443aef52d3a811ef3770a6ae2ee1d3a39f72"
-}

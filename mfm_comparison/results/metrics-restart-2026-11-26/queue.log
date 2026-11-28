@@ -1,30 +1,3 @@
-[2026-11-26T19:44:28-07:00] waiting for legacy job
-[2026-11-26T19:48:37-07:00] testing metric calculations
-[local temporary path]:691: DeprecationWarning: Passing arguments 'a', 'a_min' or 'a_max' to jax.numpy.clip is deprecated. Please use 'arr', 'min' or 'max' respectively instead.
-  ans = _fun(*args, **kwargs)
-----------------------------------------------------------------------
-Ran 13 tests in 5.088s
-
-OK
-[2026-11-26T19:48:44-07:00] testing mixture diagnostics
-----------------------------------------------------------------------
-Ran 6 tests in 0.008s
-
-OK
-[2026-11-26T19:48:44-07:00] running four mode smoke
-[2026-11-26T19:48:45-07:00 America/Vancouver] Queue worker limit 1. Execution audit mfm_comparison/results/metrics-restart-2026-11-26/smoke/quick/execution.jsonl
-[2026-11-26T19:48:45-07:00 America/Vancouver] Running 4-mode-k5000 seed 1 original (worker limit 1). Log mfm_comparison/results/metrics-restart-2026-11-26/smoke/quick/logs/4-mode-k5000/seed-1/original.log
-[2026-11-26T19:48:59-07:00 America/Vancouver] Saved 4-mode-k5000 seed 1 original. Distinct overlapping jobs 0.
-[2026-11-26T19:48:59-07:00 America/Vancouver] Running 4-mode-k5000 seed 1 iid (worker limit 1). Log mfm_comparison/results/metrics-restart-2026-11-26/smoke/quick/logs/4-mode-k5000/seed-1/iid.log
-[2026-11-26T19:49:07-07:00 America/Vancouver] Saved 4-mode-k5000 seed 1 iid. Distinct overlapping jobs 0.
-[2026-11-26T19:49:07-07:00 America/Vancouver] Running 4-mode-k5000 seed 1 ot (worker limit 1). Log mfm_comparison/results/metrics-restart-2026-11-26/smoke/quick/logs/4-mode-k5000/seed-1/ot.log
-[2026-11-26T19:49:15-07:00 America/Vancouver] Saved 4-mode-k5000 seed 1 ot. Distinct overlapping jobs 0.
-[2026-11-26T19:49:15-07:00 America/Vancouver] Evaluating frozen chains for 4-mode-k5000 seed 1.
-[2026-11-26T19:49:24-07:00 America/Vancouver] 4-mode-k5000 seed 1 original completed
-[2026-11-26T19:49:33-07:00 America/Vancouver] 4-mode-k5000 seed 1 iid completed
-[2026-11-26T19:49:41-07:00 America/Vancouver] 4-mode-k5000 seed 1 ot completed
-mfm_comparison/results/metrics-restart-2026-11-26/smoke/frozen-v2/quick/n4-b2-d8-q5/inventory.json
-All three smoke runs produced the five metrics and a paired OT versus IID timing record.
 [2026-11-26T19:49:42-07:00] running gaussian study
 [2026-11-26T19:49:42-07:00 America/Vancouver] Queue worker limit 1. Execution audit mfm_comparison/results/metrics-restart-2026-11-26/full/execution.jsonl
 [2026-11-26T19:49:42-07:00 America/Vancouver] Running 4-mode-k5000 seed 1 original (worker limit 1). Log mfm_comparison/results/metrics-restart-2026-11-26/full/logs/4-mode-k5000/seed-1/original.log

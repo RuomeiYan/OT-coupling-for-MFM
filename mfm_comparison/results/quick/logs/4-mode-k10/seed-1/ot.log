@@ -1,3 +1,0 @@
-ot: update 1/12 beta=0.002081 loss=458.2197
-ot: update 12/12 beta=0.025345 loss=311.2824
-ot: total 6.85s, flow metrics {'ksd_u': 2.489179326797405, 'ksd_v': 2.5831399679769818, 'mmd': 0.9503076826119137, 'mean_log_density': -64.49203410394509}

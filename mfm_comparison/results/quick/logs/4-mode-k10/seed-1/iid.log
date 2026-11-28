@@ -1,3 +1,0 @@
-independent: update 1/12 beta=0.002081 loss=523.6124
-independent: update 12/12 beta=0.025347 loss=391.9268
-independent: total 6.67s, flow metrics {'ksd_u': 2.5696636030554774, 'ksd_v': 2.672589986108278, 'mmd': 0.9345324162026517, 'mean_log_density': -64.33070059794926}

@@ -1,9 +1,11 @@
 # Compare MFM and OT-MFM
 
-Run the comparison with Python and SciPy installed.
+Run the comparison from the repository root with Python and SciPy installed. This command reads the [completed study](results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/report/comparison.md).
 
 ```bash
-python mfm_comparison/compare.py results --out report
+python mfm_comparison/compare.py \
+  mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records \
+  --out local-runs/combined-report
 ```
 
 The command recursively reads one JSON record per case, condition, seed and method. The optional `condition` field lets several experimental settings share a case name. Use the same condition label for methods evaluated under matching settings.
@@ -39,22 +41,23 @@ The default study covers both Gaussian targets and both training settings in Tab
 
 `--workers 1` is the serial default. The scheduler trains each group, then evaluates its saved checkpoints with all training workers idle. A project lock prevents a second `run_all.py` study from overlapping. If using `--workers 2`, training times are excluded from paired efficiency comparisons.
 
-`results/full/execution.jsonl` records queue sessions, job attempts, UTC start and finish times, overlap and exclusive pilot events. Each new `records/` JSON includes its own `execution` metadata. The `overlapped_with` list identifies the other attempts by condition, seed and method. For a quick run or custom output directory, find the audit under that run's result directory. Use the run's `stop.request` file to finish the active jobs and leave the rest queued for a later invocation. Remove the request file before resuming.
+The [execution audit](results/metrics-restart-2026-11-26/full/execution.jsonl) records queue sessions, job attempts, UTC start and finish times, overlap, and exclusive frozen evaluations. Each training record includes its own `execution` metadata. The `overlapped_with` list identifies other attempts by condition, seed and method. Use the run's `stop.request` file to finish the active jobs and leave the rest queued for a later invocation. Remove the request file before resuming.
 
-Each frozen evaluation uses a fixed flow and target with matched initial states, random keys, and local/global update schedules. The default pilot budget is 16 chains, 32 burn-in cycles, and 64 retained cycles, with five local updates per global proposal. The budget is included in the output path and result labels. Old pilots under `results/frozen/` remain available. `--skip-frozen-evaluation` runs the training and direct-flow evaluation only.
+Each frozen evaluation uses a fixed flow and target with matched initial states, random keys, and local/global update schedules. The completed study used 16 chains, 64 burn-in cycles, and 256 retained cycles, with five local updates per global proposal. The budget is included in the output path and result labels. `--skip-frozen-evaluation` runs the training and direct-flow evaluation only.
 
 The original MFM algorithm already uses independent endpoint pairing. The `original` label here specifically means the released MFM script, which defaults to the constant-noise CFM interpolation and its own tempering and initialization. The `iid` label means independent pairing under the report's geometric tempering and shrinking-noise CFM path. In the four-mode target the report starts annealing at a Gaussian with standard deviation 16, and the released script initializes the chains at a standard Gaussian. The report's flow reference still uses a standard Gaussian. `ot` shares the report settings with `iid` and uses exact squared-distance assignment for the endpoints. Compare `ot` with `original` for the overall change in sample quality, and with `iid` to isolate pairing. Training and wall times for the report arms use the same scope, including the assignment. The author script uses a separate timing scope.
 
 ## Evaluate saved checkpoints
 
-Run these commands from `mfm_comparison/` with the pinned MFM environment from `../mfm_reproduction/README.md`. The first command uses the existing pilot budget and all compatible checkpoints currently available. The second gives an example of a longer protocol. Use `--exclusive-timing` only when the entire evaluation batch has exclusive use of the experimental resources.
+Run this command from `mfm_comparison/` with the pinned MFM environment from `../mfm_reproduction/README.md`. It uses the completed study's checkpoints and writes a separate frozen evaluation with the same budget. Use `--exclusive-timing` only when the entire evaluation batch has exclusive use of the experimental resources.
 
 ```sh
-JAX_PLATFORMS=cpu python evaluate_saved.py --out results/frozen-v2/my-pilot
-
-JAX_PLATFORMS=cpu python evaluate_saved.py --out results/frozen-v2/long \
+ARCHIVE=results/metrics-restart-2026-11-26
+JAX_PLATFORMS=cpu python evaluate_saved.py \
+  --comparison-root "$ARCHIVE/full" --baseline-root "$ARCHIVE/baseline/full" \
+  --out ../local-runs/checkpoint-reevaluation \
   --rows 4-mode-k5000 4-mode-k10 16-mode-k5000 16-mode-k10 \
-  --chains 16 --burn 256 --draws 1024 --production-local-steps 5
+  --chains 16 --burn 64 --draws 256 --production-local-steps 5
 ```
 
 Add `--seeds` to choose training seeds. For training saved under a custom `--out`, pass both `--comparison-root results/metrics-study/full` and `--baseline-root results/metrics-study/baseline/full`. The evaluator freezes each checkpoint at the common exact-trace production kernel and uses the existing matched initial-state and sampling key convention. The inventory lists available, missing and incompatible checkpoints. Each record carries the training and wall times and the direct-flow MMD, KSD U and KSD V.

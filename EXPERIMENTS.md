@@ -64,10 +64,9 @@ JAX_PLATFORMS=cpu "$PYTHON" -u mfm_comparison/evaluate_saved.py \
   --methods original iid ot --chains 16 --burn 64 --draws 256 --production-local-steps 5
 ```
 
-## Archived outputs and provenance
+## Published results and provenance
 
 - The `metrics-restart-2026-11-26` run contains all 120 direct-flow records and all 120 frozen evaluations. It includes the [training settings](mfm_comparison/results/metrics-restart-2026-11-26/full/settings.json), [direct-flow comparison](mfm_comparison/results/metrics-restart-2026-11-26/full/report/comparison.md), [combined comparison](mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/report/comparison.md), and [frozen inventory](mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/inventory.json). The main run also contains 120 parameter checkpoints and 80 saved IID and OT draw arrays from direct-flow evaluation. The frozen-chain trajectories were summarized during evaluation.
-- The [direct-flow smoke report](mfm_comparison/results/metrics-restart-2026-11-26/smoke/quick/report/comparison.md) and [frozen smoke report](mfm_comparison/results/metrics-restart-2026-11-26/smoke/frozen-v2/quick/n4-b2-d8-q5/report/comparison.md) use the small integration-check budget. Earlier standalone and legacy results are kept under `mfm_comparison/results/{full,quick,frozen}`, `mfm_comparison/results/archive/metrics-pilot-2026-11-26/`, and `mfm_reproduction/results/{full,quick}`.
 - Published metadata normalizes machine-specific paths and host identifiers. Canonical `details` paths are relative to each training record. Runtime lock and PID files are omitted from the archive. Use the relative archive structure and the explicit roots in the commands above when working with the exported files.
 
 See the [comparison documentation](mfm_comparison/README.md) for metric definitions and timing rules, and the [baseline documentation](mfm_reproduction/README.md) for the paper reproduction settings.
