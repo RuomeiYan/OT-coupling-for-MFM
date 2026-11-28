@@ -1,0 +1,95 @@
+{
+  "case": "gaussian-mixture",
+  "condition": "16-mode-k10",
+  "seed": 3486784401,
+  "method": "original",
+  "timing_scope": "author diagnostics, resampling and plots",
+  "metrics": {
+    "mean_log_density": -6.0972636397931375,
+    "ksd_u": 0.007040934891483255,
+    "ksd_v": 0.007426520931461398,
+    "mmd": 0.0043845660291167085,
+    "training_seconds": 901.8792791366577,
+    "wall_seconds": 974.0711983749643
+  },
+  "details": "../../../../baseline/full/16-mode-k10/seed-3486784401.json",
+  "execution": {
+    "session": "da1ef3e066e44afd83e4d6cb49400253",
+    "attempt": "c63d1ab10bad43e9869f60a58154e698",
+    "worker_limit": 1,
+    "started_at": "2026-11-28T02:07:06.154923+00:00",
+    "finished_at": "2026-11-28T02:23:23.672641+00:00",
+    "overlapped_with": [],
+    "reused_artifact": false,
+    "timing_valid": true
+  },
+  "timing_contexts": {
+    "training_seconds": {
+      "scope": "released MFM training timer with per-update diagnostics",
+      "budget": {
+        "training_updates": 5000,
+        "training_particles": 128,
+        "local_updates_before_global": 10,
+        "hidden_width": 128
+      },
+      "environment": {
+        "host_id": "local-cpu-host-1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "logical_cpus": 10,
+        "python": "3.11.12",
+        "backend": "cpu",
+        "package_versions": {
+          "jax": "0.4.38",
+          "jaxlib": "0.4.38",
+          "numpy": "1.26.4",
+          "scipy": "1.17.1"
+        },
+        "thread_settings": {
+          "JAX_PLATFORMS": "cpu",
+          "XLA_FLAGS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        }
+      },
+      "exclusive": true
+    },
+    "wall_seconds": {
+      "scope": "released MFM training, direct-flow evaluation, resampling and plot generation",
+      "budget": {
+        "training_updates": 5000,
+        "training_particles": 128,
+        "local_updates_before_global": 10,
+        "hidden_width": 128,
+        "direct_flow_draws": 12800,
+        "frozen_draws": 0,
+        "frozen_burn": 0
+      },
+      "environment": {
+        "host_id": "local-cpu-host-1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "logical_cpus": 10,
+        "python": "3.11.12",
+        "backend": "cpu",
+        "package_versions": {
+          "jax": "0.4.38",
+          "jaxlib": "0.4.38",
+          "numpy": "1.26.4",
+          "scipy": "1.17.1"
+        },
+        "thread_settings": {
+          "JAX_PLATFORMS": "cpu",
+          "XLA_FLAGS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        }
+      },
+      "exclusive": true
+    }
+  },
+  "direct_flow_protocol": {
+    "draws": 12800,
+    "estimators": "upstream direct-flow RBF MMD and IMQ KSD U/V"
+  }
+}

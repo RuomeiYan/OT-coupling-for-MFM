@@ -1,0 +1,29 @@
+
+Attempt 2026-11-27T20:11:50.609304+00:00
+Setting up 4-mode Gaussian mixture density...
+Modes= [[ 8.  8.]
+ [ 8. -8.]
+ [-8.  8.]
+ [-8. -8.]]
+Covs= [[1. 1.]
+ [1. 1.]
+ [1. 1.]
+ [1. 1.]]
+Weights= [0.25 0.25 0.25 0.25]
+11/27/2026 13:11:54 - INFO - absl - A polynomial schedule was set with a non-positive `transition_steps` value; this results in a constant schedule with value `init_value`.
+11/27/2026 13:11:55 - INFO - exe_flow_matching - ===== Starting training seed 282475249 w/ 5000 iterations =====
+11/27/2026 13:11:55 - INFO - exe_flow_matching - mcmc_per_flow_steps=5000.0,learning_iter=5000
+11/27/2026 13:11:55 - INFO - exe_flow_matching - Initial beta= 0.035997211933135986
+11/27/2026 13:14:00 - INFO - exe_flow_matching - Final beta= 1.0
+11/27/2026 13:14:20 - INFO - exe_flow_matching - Logpdf of flow samples= -4.476142321924701
+11/27/2026 13:14:24 - INFO - exe_flow_matching - Stein U, V disc of flow samples= 0.008761123799243273, 0.009112309788695748
+11/27/2026 13:14:24 - INFO - exe_flow_matching - Logpdf of exact samples= -4.219132878128626
+11/27/2026 13:14:28 - INFO - exe_flow_matching - Stein U, V disc of exact samples= 0.00039844561303568855, 0.000710127211128325
+11/27/2026 13:14:32 - INFO - exe_flow_matching - Max mean disc of flow samples= 0.00857280803748553
+11/27/2026 13:14:35 - INFO - exe_flow_matching - Max mean disc of exact samples= 0.00011694452790241006
+mcmc_per_flow_steps=5000.0,learning_iter=5000
+----------------------------------------------------------------------------------------------------
+logprob	 & stein-u	 & stein-v	 & mmd  	 & time 	
+-4.48e+00 \pm 0.00e+00$ & $8.76e-03 \pm 0.00e+00$ & $9.11e-03 \pm 0.00e+00$ & $8.57e-03 \pm 0.00e+00$ & $1.25e+02 \pm 0.00e+00
+-4.22e+00 \pm 0.00e+00$ & $3.98e-04 \pm 0.00e+00$ & $7.10e-04 \pm 0.00e+00$ & $1.17e-04 \pm 0.00e+00$ & $1.25e+02 \pm 0.00e+00
+----------------------------------------------------------------------------------------------------

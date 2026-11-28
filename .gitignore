@@ -1,0 +1,10 @@
+/mfm/
+/.venv/
+/.venv-mfm/
+/local-runs/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.lock
+*.pid
+stop.request

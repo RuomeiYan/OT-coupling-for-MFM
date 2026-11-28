@@ -1,0 +1,47 @@
+{
+  "identity": {
+    "row": "4-mode-k5000",
+    "seed": 59049,
+    "upstream_commit": "d2c69c062e2cad32287b034d48d3f47e6fdf79be",
+    "jax_platforms": "cpu",
+    "upstream_arguments": [
+      "--example",
+      "4-mode",
+      "--learning_iter",
+      "5000",
+      "--mcmc_per_flow_steps",
+      "5000",
+      "--seed",
+      "1",
+      "--hidden_x",
+      "128",
+      "128",
+      "--hidden_t",
+      "128",
+      "128",
+      "--hidden_xt",
+      "128",
+      "128"
+    ]
+  },
+  "jax_version": "0.4.38",
+  "devices": [
+    "TFRT_CPU_0"
+  ],
+  "completed_utc": "2026-11-27T09:45:55.437294+00:00",
+  "wall_seconds": 210.6629478749819,
+  "flow": {
+    "mean_log_density": -4.470907615730188,
+    "ksd_u": 0.005576676801694369,
+    "ksd_v": 0.005927293653225635,
+    "mmd": 0.004229348469006827,
+    "training_seconds": 126.66430997848511
+  },
+  "importance_resampled": {
+    "mean_log_density": -4.210856148604398,
+    "ksd_u": 0.0004190267787847193,
+    "ksd_v": 0.0007294135299856206,
+    "mmd": 5.1899668034094404e-05,
+    "training_seconds": 126.66430997848511
+  }
+}
