@@ -1,0 +1,40 @@
+{
+  "pairing": "independent",
+  "protocol": "online",
+  "setup_seconds": 2.047837291378528,
+  "training_seconds": 2.131525875069201,
+  "assignment_seconds": 0.0,
+  "evaluation_seconds": 1.6824077921919525,
+  "sampling_seconds": 0.0,
+  "total_seconds": 5.861770958639681,
+  "ess_per_total_second": null,
+  "ess_observables": [],
+  "final_training_beta": 0.0251745026075773,
+  "production_beta": null,
+  "online_local_acceptance": 0.9986979166666666,
+  "online_global_acceptance": null,
+  "online_global_proposals": 0,
+  "frozen_local_acceptance": null,
+  "frozen_global_acceptance": null,
+  "frozen_global_proposals": 0,
+  "ode_integrations_per_global_proposal": 2,
+  "frozen_diagnostics": null,
+  "flow_metrics": {
+    "ksd_u": 2.5686314690167538,
+    "ksd_v": 2.6714017021457477,
+    "mmd": 0.9348534584688075,
+    "mean_log_density": -64.33386306176637
+  },
+  "training_history": [
+    {
+      "iteration": 1,
+      "beta": 0.0020808262715945602,
+      "loss": 523.6123631833883
+    },
+    {
+      "iteration": 12,
+      "beta": 0.0251745026075773,
+      "loss": 403.4801018050991
+    }
+  ]
+}

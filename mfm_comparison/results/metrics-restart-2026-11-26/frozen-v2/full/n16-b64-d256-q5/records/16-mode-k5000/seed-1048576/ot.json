@@ -1,0 +1,1517 @@
+{
+  "schema_version": 2,
+  "case": "gaussian-mixture",
+  "condition": "16-mode-k5000 | frozen-v2 n16 b64 d256 q5",
+  "training_condition": "16-mode-k5000",
+  "method": "ot",
+  "seed": 1048576,
+  "evaluation_protocol": {
+    "sampler": "common frozen beta=1, local MALA + global latent random walk v2",
+    "chains": 16,
+    "draws": 256,
+    "burn": 64,
+    "local_steps": 5,
+    "mala_step": 0.2,
+    "evaluation_seed": 1048576,
+    "seed_derivation": "PRNGKey(seed), fold_in(21), split(init, sampling)",
+    "ess_implementation": "rank_normalized_split_geyer",
+    "mode_assignment": "maximum posterior component responsibility",
+    "mode_ess_observable": "posterior component responsibility",
+    "ode": {
+      "solver": "JAX odeint (Dormand–Prince 5(4))",
+      "jax_version": "0.4.38",
+      "rtol": 1e-05,
+      "atol": 1e-05,
+      "mxstep": 1000,
+      "max_step_size": "unbounded",
+      "evaluation_times": [
+        0.0,
+        1.0
+      ],
+      "dtype": "float64",
+      "trace": "exact",
+      "count_method": "jax-0.4.38-dopri5-counted-replay-v1"
+    },
+    "direct_flow": {
+      "draws": 12800,
+      "estimators": "upstream direct-flow RBF MMD and IMQ KSD U/V"
+    }
+  },
+  "execution": {
+    "timing_valid": true
+  },
+  "timing_contexts": {
+    "training_seconds": {
+      "scope": "report MFM training timer with assignment when applicable",
+      "budget": {
+        "training_updates": 5000,
+        "training_particles": 128,
+        "local_updates_before_global": 5000,
+        "hidden_width": 128
+      },
+      "environment": {
+        "host_id": "local-cpu-host-1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "logical_cpus": 10,
+        "python": "3.11.12",
+        "backend": "cpu",
+        "package_versions": {
+          "jax": "0.4.38",
+          "jaxlib": "0.4.38",
+          "numpy": "1.26.4",
+          "scipy": "1.17.1"
+        },
+        "thread_settings": {
+          "JAX_PLATFORMS": "cpu",
+          "XLA_FLAGS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        }
+      },
+      "exclusive": true
+    },
+    "wall_seconds": {
+      "scope": "report MFM setup, training, evaluation and optional frozen cycles",
+      "budget": {
+        "training_updates": 5000,
+        "training_particles": 128,
+        "local_updates_before_global": 5000,
+        "hidden_width": 128,
+        "direct_flow_draws": 12800,
+        "frozen_draws": 0,
+        "frozen_burn": 0
+      },
+      "environment": {
+        "host_id": "local-cpu-host-1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "logical_cpus": 10,
+        "python": "3.11.12",
+        "backend": "cpu",
+        "package_versions": {
+          "jax": "0.4.38",
+          "jaxlib": "0.4.38",
+          "numpy": "1.26.4",
+          "scipy": "1.17.1"
+        },
+        "thread_settings": {
+          "JAX_PLATFORMS": "cpu",
+          "XLA_FLAGS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        }
+      },
+      "exclusive": true
+    },
+    "assignment_seconds": {
+      "scope": "minibatch assignment within report MFM training",
+      "budget": {
+        "training_updates": 5000,
+        "training_particles": 128,
+        "local_updates_before_global": 5000,
+        "hidden_width": 128
+      },
+      "environment": {
+        "host_id": "local-cpu-host-1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "logical_cpus": 10,
+        "python": "3.11.12",
+        "backend": "cpu",
+        "package_versions": {
+          "jax": "0.4.38",
+          "jaxlib": "0.4.38",
+          "numpy": "1.26.4",
+          "scipy": "1.17.1"
+        },
+        "thread_settings": {
+          "JAX_PLATFORMS": "cpu",
+          "XLA_FLAGS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        }
+      },
+      "exclusive": true
+    },
+    "frozen_sampling_seconds": {
+      "scope": "frozen compiled retained cycles",
+      "budget": {
+        "sampler": "common frozen beta=1, local MALA + global latent random walk v2",
+        "chains": 16,
+        "draws": 256,
+        "burn": 64,
+        "local_steps": 5,
+        "ode": {
+          "solver": "JAX odeint (Dormand–Prince 5(4))",
+          "jax_version": "0.4.38",
+          "rtol": 1e-05,
+          "atol": 1e-05,
+          "mxstep": 1000,
+          "max_step_size": "unbounded",
+          "evaluation_times": [
+            0.0,
+            1.0
+          ],
+          "dtype": "float64",
+          "trace": "exact",
+          "count_method": "jax-0.4.38-dopri5-counted-replay-v1"
+        }
+      },
+      "environment": {
+        "host_id": "local-cpu-host-1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "logical_cpus": 10,
+        "python": "3.11.12",
+        "backend": "cpu",
+        "package_versions": {
+          "jax": "0.4.38",
+          "jaxlib": "0.4.38",
+          "numpy": "1.26.4",
+          "scipy": "1.17.1"
+        },
+        "thread_settings": {
+          "JAX_PLATFORMS": "cpu",
+          "XLA_FLAGS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        }
+      },
+      "exclusive": true
+    },
+    "frozen_burnin_seconds": {
+      "scope": "frozen compiled burn-in cycles",
+      "budget": {
+        "sampler": "common frozen beta=1, local MALA + global latent random walk v2",
+        "chains": 16,
+        "draws": 256,
+        "burn": 64,
+        "local_steps": 5,
+        "ode": {
+          "solver": "JAX odeint (Dormand–Prince 5(4))",
+          "jax_version": "0.4.38",
+          "rtol": 1e-05,
+          "atol": 1e-05,
+          "mxstep": 1000,
+          "max_step_size": "unbounded",
+          "evaluation_times": [
+            0.0,
+            1.0
+          ],
+          "dtype": "float64",
+          "trace": "exact",
+          "count_method": "jax-0.4.38-dopri5-counted-replay-v1"
+        }
+      },
+      "environment": {
+        "host_id": "local-cpu-host-1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "logical_cpus": 10,
+        "python": "3.11.12",
+        "backend": "cpu",
+        "package_versions": {
+          "jax": "0.4.38",
+          "jaxlib": "0.4.38",
+          "numpy": "1.26.4",
+          "scipy": "1.17.1"
+        },
+        "thread_settings": {
+          "JAX_PLATFORMS": "cpu",
+          "XLA_FLAGS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        }
+      },
+      "exclusive": true
+    },
+    "frozen_compile_seconds": {
+      "scope": "frozen JIT compilation and disposable warm-up",
+      "budget": {
+        "sampler": "common frozen beta=1, local MALA + global latent random walk v2",
+        "chains": 16,
+        "draws": 256,
+        "burn": 64,
+        "local_steps": 5,
+        "ode": {
+          "solver": "JAX odeint (Dormand–Prince 5(4))",
+          "jax_version": "0.4.38",
+          "rtol": 1e-05,
+          "atol": 1e-05,
+          "mxstep": 1000,
+          "max_step_size": "unbounded",
+          "evaluation_times": [
+            0.0,
+            1.0
+          ],
+          "dtype": "float64",
+          "trace": "exact",
+          "count_method": "jax-0.4.38-dopri5-counted-replay-v1"
+        }
+      },
+      "environment": {
+        "host_id": "local-cpu-host-1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "logical_cpus": 10,
+        "python": "3.11.12",
+        "backend": "cpu",
+        "package_versions": {
+          "jax": "0.4.38",
+          "jaxlib": "0.4.38",
+          "numpy": "1.26.4",
+          "scipy": "1.17.1"
+        },
+        "thread_settings": {
+          "JAX_PLATFORMS": "cpu",
+          "XLA_FLAGS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        }
+      },
+      "exclusive": true
+    },
+    "frozen_setup_seconds": {
+      "scope": "frozen state and kernel setup",
+      "budget": {
+        "sampler": "common frozen beta=1, local MALA + global latent random walk v2",
+        "chains": 16,
+        "draws": 256,
+        "burn": 64,
+        "local_steps": 5,
+        "ode": {
+          "solver": "JAX odeint (Dormand–Prince 5(4))",
+          "jax_version": "0.4.38",
+          "rtol": 1e-05,
+          "atol": 1e-05,
+          "mxstep": 1000,
+          "max_step_size": "unbounded",
+          "evaluation_times": [
+            0.0,
+            1.0
+          ],
+          "dtype": "float64",
+          "trace": "exact",
+          "count_method": "jax-0.4.38-dopri5-counted-replay-v1"
+        }
+      },
+      "environment": {
+        "host_id": "local-cpu-host-1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "logical_cpus": 10,
+        "python": "3.11.12",
+        "backend": "cpu",
+        "package_versions": {
+          "jax": "0.4.38",
+          "jaxlib": "0.4.38",
+          "numpy": "1.26.4",
+          "scipy": "1.17.1"
+        },
+        "thread_settings": {
+          "JAX_PLATFORMS": "cpu",
+          "XLA_FLAGS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        }
+      },
+      "exclusive": true
+    },
+    "ess_per_sampling_second": {
+      "scope": "frozen compiled retained cycles",
+      "budget": {
+        "sampler": "common frozen beta=1, local MALA + global latent random walk v2",
+        "chains": 16,
+        "draws": 256,
+        "burn": 64,
+        "local_steps": 5,
+        "ode": {
+          "solver": "JAX odeint (Dormand–Prince 5(4))",
+          "jax_version": "0.4.38",
+          "rtol": 1e-05,
+          "atol": 1e-05,
+          "mxstep": 1000,
+          "max_step_size": "unbounded",
+          "evaluation_times": [
+            0.0,
+            1.0
+          ],
+          "dtype": "float64",
+          "trace": "exact",
+          "count_method": "jax-0.4.38-dopri5-counted-replay-v1"
+        }
+      },
+      "environment": {
+        "host_id": "local-cpu-host-1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "logical_cpus": 10,
+        "python": "3.11.12",
+        "backend": "cpu",
+        "package_versions": {
+          "jax": "0.4.38",
+          "jaxlib": "0.4.38",
+          "numpy": "1.26.4",
+          "scipy": "1.17.1"
+        },
+        "thread_settings": {
+          "JAX_PLATFORMS": "cpu",
+          "XLA_FLAGS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        }
+      },
+      "exclusive": true
+    },
+    "mode_ess_per_sampling_second": {
+      "scope": "frozen compiled retained cycles",
+      "budget": {
+        "sampler": "common frozen beta=1, local MALA + global latent random walk v2",
+        "chains": 16,
+        "draws": 256,
+        "burn": 64,
+        "local_steps": 5,
+        "ode": {
+          "solver": "JAX odeint (Dormand–Prince 5(4))",
+          "jax_version": "0.4.38",
+          "rtol": 1e-05,
+          "atol": 1e-05,
+          "mxstep": 1000,
+          "max_step_size": "unbounded",
+          "evaluation_times": [
+            0.0,
+            1.0
+          ],
+          "dtype": "float64",
+          "trace": "exact",
+          "count_method": "jax-0.4.38-dopri5-counted-replay-v1"
+        }
+      },
+      "environment": {
+        "host_id": "local-cpu-host-1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "logical_cpus": 10,
+        "python": "3.11.12",
+        "backend": "cpu",
+        "package_versions": {
+          "jax": "0.4.38",
+          "jaxlib": "0.4.38",
+          "numpy": "1.26.4",
+          "scipy": "1.17.1"
+        },
+        "thread_settings": {
+          "JAX_PLATFORMS": "cpu",
+          "XLA_FLAGS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        }
+      },
+      "exclusive": true
+    },
+    "ess_per_total_second": {
+      "scope": "report MFM training timer with assignment when applicable + frozen setup, JIT/warm-up, burn-in and retained cycles",
+      "budget": {
+        "training": {
+          "training_updates": 5000,
+          "training_particles": 128,
+          "local_updates_before_global": 5000,
+          "hidden_width": 128
+        },
+        "frozen": {
+          "sampler": "common frozen beta=1, local MALA + global latent random walk v2",
+          "chains": 16,
+          "draws": 256,
+          "burn": 64,
+          "local_steps": 5,
+          "ode": {
+            "solver": "JAX odeint (Dormand–Prince 5(4))",
+            "jax_version": "0.4.38",
+            "rtol": 1e-05,
+            "atol": 1e-05,
+            "mxstep": 1000,
+            "max_step_size": "unbounded",
+            "evaluation_times": [
+              0.0,
+              1.0
+            ],
+            "dtype": "float64",
+            "trace": "exact",
+            "count_method": "jax-0.4.38-dopri5-counted-replay-v1"
+          }
+        }
+      },
+      "environment": {
+        "training": {
+          "host_id": "local-cpu-host-1",
+          "platform": "macOS-15.6.1-arm64-arm-64bit",
+          "logical_cpus": 10,
+          "python": "3.11.12",
+          "backend": "cpu",
+          "package_versions": {
+            "jax": "0.4.38",
+            "jaxlib": "0.4.38",
+            "numpy": "1.26.4",
+            "scipy": "1.17.1"
+          },
+          "thread_settings": {
+            "JAX_PLATFORMS": "cpu",
+            "XLA_FLAGS": null,
+            "OMP_NUM_THREADS": null,
+            "OPENBLAS_NUM_THREADS": null,
+            "VECLIB_MAXIMUM_THREADS": null
+          }
+        },
+        "frozen": {
+          "host_id": "local-cpu-host-1",
+          "platform": "macOS-15.6.1-arm64-arm-64bit",
+          "logical_cpus": 10,
+          "python": "3.11.12",
+          "backend": "cpu",
+          "package_versions": {
+            "jax": "0.4.38",
+            "jaxlib": "0.4.38",
+            "numpy": "1.26.4",
+            "scipy": "1.17.1"
+          },
+          "thread_settings": {
+            "JAX_PLATFORMS": "cpu",
+            "XLA_FLAGS": null,
+            "OMP_NUM_THREADS": null,
+            "OPENBLAS_NUM_THREADS": null,
+            "VECLIB_MAXIMUM_THREADS": null
+          }
+        }
+      },
+      "exclusive": true
+    },
+    "mode_ess_per_total_second": {
+      "scope": "report MFM training timer with assignment when applicable + frozen setup, JIT/warm-up, burn-in and retained cycles",
+      "budget": {
+        "training": {
+          "training_updates": 5000,
+          "training_particles": 128,
+          "local_updates_before_global": 5000,
+          "hidden_width": 128
+        },
+        "frozen": {
+          "sampler": "common frozen beta=1, local MALA + global latent random walk v2",
+          "chains": 16,
+          "draws": 256,
+          "burn": 64,
+          "local_steps": 5,
+          "ode": {
+            "solver": "JAX odeint (Dormand–Prince 5(4))",
+            "jax_version": "0.4.38",
+            "rtol": 1e-05,
+            "atol": 1e-05,
+            "mxstep": 1000,
+            "max_step_size": "unbounded",
+            "evaluation_times": [
+              0.0,
+              1.0
+            ],
+            "dtype": "float64",
+            "trace": "exact",
+            "count_method": "jax-0.4.38-dopri5-counted-replay-v1"
+          }
+        }
+      },
+      "environment": {
+        "training": {
+          "host_id": "local-cpu-host-1",
+          "platform": "macOS-15.6.1-arm64-arm-64bit",
+          "logical_cpus": 10,
+          "python": "3.11.12",
+          "backend": "cpu",
+          "package_versions": {
+            "jax": "0.4.38",
+            "jaxlib": "0.4.38",
+            "numpy": "1.26.4",
+            "scipy": "1.17.1"
+          },
+          "thread_settings": {
+            "JAX_PLATFORMS": "cpu",
+            "XLA_FLAGS": null,
+            "OMP_NUM_THREADS": null,
+            "OPENBLAS_NUM_THREADS": null,
+            "VECLIB_MAXIMUM_THREADS": null
+          }
+        },
+        "frozen": {
+          "host_id": "local-cpu-host-1",
+          "platform": "macOS-15.6.1-arm64-arm-64bit",
+          "logical_cpus": 10,
+          "python": "3.11.12",
+          "backend": "cpu",
+          "package_versions": {
+            "jax": "0.4.38",
+            "jaxlib": "0.4.38",
+            "numpy": "1.26.4",
+            "scipy": "1.17.1"
+          },
+          "thread_settings": {
+            "JAX_PLATFORMS": "cpu",
+            "XLA_FLAGS": null,
+            "OMP_NUM_THREADS": null,
+            "OPENBLAS_NUM_THREADS": null,
+            "VECLIB_MAXIMUM_THREADS": null
+          }
+        }
+      },
+      "exclusive": true
+    },
+    "end_to_end_seconds": {
+      "scope": "report MFM training timer with assignment when applicable + frozen setup, JIT/warm-up, burn-in and retained cycles",
+      "budget": {
+        "training": {
+          "training_updates": 5000,
+          "training_particles": 128,
+          "local_updates_before_global": 5000,
+          "hidden_width": 128
+        },
+        "frozen": {
+          "sampler": "common frozen beta=1, local MALA + global latent random walk v2",
+          "chains": 16,
+          "draws": 256,
+          "burn": 64,
+          "local_steps": 5,
+          "ode": {
+            "solver": "JAX odeint (Dormand–Prince 5(4))",
+            "jax_version": "0.4.38",
+            "rtol": 1e-05,
+            "atol": 1e-05,
+            "mxstep": 1000,
+            "max_step_size": "unbounded",
+            "evaluation_times": [
+              0.0,
+              1.0
+            ],
+            "dtype": "float64",
+            "trace": "exact",
+            "count_method": "jax-0.4.38-dopri5-counted-replay-v1"
+          }
+        }
+      },
+      "environment": {
+        "training": {
+          "host_id": "local-cpu-host-1",
+          "platform": "macOS-15.6.1-arm64-arm-64bit",
+          "logical_cpus": 10,
+          "python": "3.11.12",
+          "backend": "cpu",
+          "package_versions": {
+            "jax": "0.4.38",
+            "jaxlib": "0.4.38",
+            "numpy": "1.26.4",
+            "scipy": "1.17.1"
+          },
+          "thread_settings": {
+            "JAX_PLATFORMS": "cpu",
+            "XLA_FLAGS": null,
+            "OMP_NUM_THREADS": null,
+            "OPENBLAS_NUM_THREADS": null,
+            "VECLIB_MAXIMUM_THREADS": null
+          }
+        },
+        "frozen": {
+          "host_id": "local-cpu-host-1",
+          "platform": "macOS-15.6.1-arm64-arm-64bit",
+          "logical_cpus": 10,
+          "python": "3.11.12",
+          "backend": "cpu",
+          "package_versions": {
+            "jax": "0.4.38",
+            "jaxlib": "0.4.38",
+            "numpy": "1.26.4",
+            "scipy": "1.17.1"
+          },
+          "thread_settings": {
+            "JAX_PLATFORMS": "cpu",
+            "XLA_FLAGS": null,
+            "OMP_NUM_THREADS": null,
+            "OPENBLAS_NUM_THREADS": null,
+            "VECLIB_MAXIMUM_THREADS": null
+          }
+        }
+      },
+      "exclusive": true
+    }
+  },
+  "timings": {
+    "setup_seconds": 1.009851542301476,
+    "compile_and_warmup_seconds": 3.134565541986376,
+    "burn_in_seconds": 19.729240083135664,
+    "retained_sampling_seconds": 79.07194187492132,
+    "training_seconds": 25.074631625320762,
+    "assignment_included_in_training_seconds": 11.954618653282523,
+    "ode_replay_seconds_excluded_from_efficiency": 97.97260575043038
+  },
+  "checkpoint": {
+    "file": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-1048576/ot/ot/params.msgpack",
+    "sha256": "64d4ff546afaab8b9beca7bee5c32a6fe8c1ab29ec237123e2f118537bd85bd7"
+  },
+  "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-1048576/ot.json",
+  "metrics": {
+    "mmd": 0.019405404915460042,
+    "ksd_u": 0.007036358742586002,
+    "ksd_v": 0.00739568195491822,
+    "mean_log_density": -6.243907438814447,
+    "training_seconds": 25.074631625320762,
+    "assignment_seconds": 11.954618653282523,
+    "wall_seconds": 113.63092454103753,
+    "bulk_ess": 276.2987767030557,
+    "tail_ess": 578.3715697366456,
+    "rhat": 1.0636794552886366,
+    "mode_switches": 1371,
+    "mode_weight_tv": 0.05332655621199962,
+    "ess_bulk_min": 260.5144938408182,
+    "ess_bulk_median": 434.2313134146067,
+    "ess_tail_min": 814.1857363920956,
+    "ess_log_density": 1262.643253557409,
+    "ess_log_density_tail": 1242.8817274772719,
+    "ess_mode_min": 276.2987767030557,
+    "ess_mode_tail_min": 578.3715697366456,
+    "ess_mode_responsibility_min": 276.2987767030557,
+    "ess_mode_indicator_min": 438.5186539838019,
+    "ess_mode_indicator_tail_min": 438.5186539838019,
+    "mode_switching_rate": 0.3360294117647059,
+    "local_mode_switching_rate": 0.05186274509803922,
+    "global_mode_switching_rate": 0.2482843137254902,
+    "local_block_mode_switching_rate": null,
+    "global_acceptance": 0.29443359375,
+    "local_acceptance": 0.95654296875,
+    "ess_per_sampling_second": 3.2946515244675396,
+    "ess_per_total_second": 2.034947855367496,
+    "mode_ess_per_sampling_second": 3.49427078874722,
+    "mode_ess_per_total_second": 2.158243078160936,
+    "frozen_sampling_seconds": 79.07194187492132,
+    "frozen_burnin_seconds": 19.729240083135664,
+    "frozen_setup_seconds": 1.009851542301476,
+    "frozen_compile_seconds": 3.134565541986376,
+    "end_to_end_seconds": 128.0202306676656,
+    "ode_steps_mean": 41.833984375,
+    "ode_steps_median": 40.0,
+    "ode_steps_total": 428380,
+    "nfe_mean": 253.00390625,
+    "nfe_median": 242.0,
+    "nfe_total": 2590760
+  },
+  "diagnostics": {
+    "draws": 256,
+    "chains": 16,
+    "dimension": 2,
+    "coordinates": {
+      "undefined_counts": {
+        "ess_bulk": 0,
+        "ess_tail": 0,
+        "rhat": 0
+      },
+      "per_coordinate": [
+        {
+          "coordinate": 0,
+          "ess_bulk": 607.9481329883952,
+          "ess_tail": 1241.6130366212678,
+          "rhat": 1.0242751180123773,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "coordinate": 1,
+          "ess_bulk": 260.5144938408182,
+          "ess_tail": 814.1857363920956,
+          "rhat": 1.0590412757790697,
+          "constant_chains": 0,
+          "status": "ok"
+        }
+      ],
+      "coordinates_with_constant_chains": 0,
+      "bulk_ess_min": 260.5144938408182,
+      "bulk_ess_median": 434.2313134146067,
+      "tail_ess_min": 814.1857363920956,
+      "tail_ess_median": 1027.8993865066818,
+      "rhat_max": 1.0590412757790697
+    },
+    "ess_estimator": "rank_normalized_split_geyer",
+    "mode_switching": {
+      "overall_rate": 0.3360294117647059,
+      "per_chain_rates": [
+        0.3254901960784314,
+        0.3215686274509804,
+        0.3333333333333333,
+        0.3058823529411765,
+        0.38823529411764707,
+        0.35294117647058826,
+        0.3058823529411765,
+        0.3137254901960784,
+        0.3764705882352941,
+        0.3215686274509804,
+        0.32941176470588235,
+        0.3607843137254902,
+        0.3333333333333333,
+        0.3686274509803922,
+        0.36470588235294116,
+        0.27450980392156865
+      ],
+      "switches_by_chain": [
+        83,
+        82,
+        85,
+        78,
+        99,
+        90,
+        78,
+        80,
+        96,
+        82,
+        84,
+        92,
+        85,
+        94,
+        93,
+        70
+      ],
+      "transitions_per_chain": 255,
+      "status": "available",
+      "by_update": {
+        "status": "available",
+        "local": {
+          "overall_rate": 0.05186274509803922,
+          "per_chain_rates": [
+            0.05803921568627451,
+            0.047058823529411764,
+            0.04627450980392157,
+            0.04941176470588235,
+            0.06431372549019608,
+            0.05568627450980392,
+            0.04,
+            0.05411764705882353,
+            0.054901960784313725,
+            0.05725490196078432,
+            0.04784313725490196,
+            0.05411764705882353,
+            0.05647058823529412,
+            0.05176470588235294,
+            0.04627450980392157,
+            0.04627450980392157
+          ],
+          "switches_by_chain": [
+            74,
+            60,
+            59,
+            63,
+            82,
+            71,
+            51,
+            69,
+            70,
+            73,
+            61,
+            69,
+            72,
+            66,
+            59,
+            59
+          ],
+          "transitions_per_chain": 1275
+        },
+        "global": {
+          "overall_rate": 0.2482843137254902,
+          "per_chain_rates": [
+            0.23921568627450981,
+            0.19607843137254902,
+            0.2627450980392157,
+            0.2196078431372549,
+            0.24705882352941178,
+            0.27058823529411763,
+            0.22745098039215686,
+            0.19215686274509805,
+            0.2980392156862745,
+            0.2549019607843137,
+            0.27450980392156865,
+            0.27450980392156865,
+            0.2627450980392157,
+            0.25882352941176473,
+            0.26666666666666666,
+            0.22745098039215686
+          ],
+          "switches_by_chain": [
+            61,
+            50,
+            67,
+            56,
+            63,
+            69,
+            58,
+            49,
+            76,
+            65,
+            70,
+            70,
+            67,
+            66,
+            68,
+            58
+          ],
+          "transitions_per_chain": 255
+        }
+      }
+    },
+    "mode_weight_accuracy": {
+      "status": "available",
+      "estimator": "mean_posterior_component_responsibility"
+    },
+    "mode": {
+      "target_weights": [
+        0.035351715891409966,
+        0.09187690720763735,
+        0.04448169478852385,
+        0.0854541594718315,
+        0.022061388243649692,
+        0.0511146578108719,
+        0.10321925879551824,
+        0.08821939608888306,
+        0.013717498283523767,
+        0.04038448889272782,
+        0.05263558410179643,
+        0.08253914186554673,
+        0.04796651100251768,
+        0.03596625959533908,
+        0.04538396898749387,
+        0.1596273689727291
+      ],
+      "estimated_weights": [
+        0.039039170679480324,
+        0.08333064335265254,
+        0.05199283718252816,
+        0.07661103072403916,
+        0.025610823092294857,
+        0.05400539828779654,
+        0.11282603359126658,
+        0.09321378368525744,
+        0.016058992125524703,
+        0.04091318850417902,
+        0.055418551148949134,
+        0.08925651268360973,
+        0.055650884052606535,
+        0.035622570805269,
+        0.046415685930969494,
+        0.12403389415357663
+      ],
+      "weight_total_variation": 0.05332655621199962,
+      "weight_absolute_error_by_mode": [
+        0.0036874547880703587,
+        0.008546263854984804,
+        0.007511142394004307,
+        0.008843128747792348,
+        0.003549434848645165,
+        0.0028907404769246414,
+        0.00960677479574834,
+        0.004994387596374383,
+        0.002341493842000936,
+        0.0005286996114512027,
+        0.0027829670471527027,
+        0.0067173708180630065,
+        0.007684373050088858,
+        0.0003436887900700805,
+        0.001031716943475626,
+        0.03559347481915248
+      ],
+      "map_mode_occupancy": [
+        0.038818359375,
+        0.081787109375,
+        0.050048828125,
+        0.076904296875,
+        0.025390625,
+        0.0546875,
+        0.113037109375,
+        0.09326171875,
+        0.01025390625,
+        0.040771484375,
+        0.05517578125,
+        0.089599609375,
+        0.057861328125,
+        0.035888671875,
+        0.05126953125,
+        0.125244140625
+      ],
+      "map_mode_switches_by_chain": [
+        83,
+        82,
+        85,
+        78,
+        99,
+        90,
+        78,
+        80,
+        96,
+        82,
+        84,
+        92,
+        85,
+        94,
+        93,
+        70
+      ],
+      "map_modes_visited_by_chain": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        15,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "indicator_ess": [
+        {
+          "mode": 0,
+          "ess_bulk": 810.9836072851418,
+          "ess_tail": 810.9836072851426,
+          "rhat": 1.0154017463060934,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 1,
+          "ess_bulk": 885.696059325721,
+          "ess_tail": 885.696059325721,
+          "rhat": 1.015856441906911,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 2,
+          "ess_bulk": 1467.9228816881364,
+          "ess_tail": 1467.9228816881377,
+          "rhat": 1.006336122742992,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 3,
+          "ess_bulk": 709.6810650780324,
+          "ess_tail": 709.6810650780319,
+          "rhat": 1.0233722454518877,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 4,
+          "ess_bulk": 1370.8467405254019,
+          "ess_tail": 1370.8467405254005,
+          "rhat": 1.0052403882628795,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 5,
+          "ess_bulk": 838.3185682700587,
+          "ess_tail": 838.3185682700588,
+          "rhat": 1.0108088519871725,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 6,
+          "ess_bulk": 810.9286965766395,
+          "ess_tail": 810.9286965766395,
+          "rhat": 1.01134016709804,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 7,
+          "ess_bulk": 820.0899271055886,
+          "ess_tail": 820.0899271055895,
+          "rhat": 1.0185213846991805,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 8,
+          "ess_bulk": 2882.8061927419853,
+          "ess_tail": 2882.806192741987,
+          "rhat": 1.0008408793590378,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 9,
+          "ess_bulk": 971.1088737679125,
+          "ess_tail": 971.1088737679116,
+          "rhat": 1.0054240051479864,
+          "constant_chains": 1,
+          "status": "some_chains_constant"
+        },
+        {
+          "mode": 10,
+          "ess_bulk": 981.7613452570411,
+          "ess_tail": 981.7613452570411,
+          "rhat": 1.0120566996652898,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 11,
+          "ess_bulk": 438.5186539838019,
+          "ess_tail": 438.5186539838019,
+          "rhat": 1.0325926983647011,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 12,
+          "ess_bulk": 912.6027816880023,
+          "ess_tail": 912.6027816880026,
+          "rhat": 1.0143221982877508,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 13,
+          "ess_bulk": 870.2213937580897,
+          "ess_tail": 870.2213937580884,
+          "rhat": 1.0116686883698323,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 14,
+          "ess_bulk": 1075.1087524995755,
+          "ess_tail": 1075.1087524995771,
+          "rhat": 1.0134430675103216,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 15,
+          "ess_bulk": 646.7604812669706,
+          "ess_tail": 646.7604812669712,
+          "rhat": 1.0402540450833468,
+          "constant_chains": 0,
+          "status": "ok"
+        }
+      ],
+      "indicator_bulk_ess_min": 438.5186539838019,
+      "indicator_tail_ess_min": 438.5186539838019,
+      "responsibility_ess": [
+        {
+          "mode": 0,
+          "ess_bulk": 394.0258745177283,
+          "ess_tail": 861.2965139316307,
+          "rhat": 1.0525360551341072,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 1,
+          "ess_bulk": 276.2987767030557,
+          "ess_tail": 818.9951554999685,
+          "rhat": 1.0585247885243458,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 2,
+          "ess_bulk": 588.1940422766371,
+          "ess_tail": 1467.9228816881377,
+          "rhat": 1.023692449784352,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 3,
+          "ess_bulk": 560.3584392290079,
+          "ess_tail": 917.4125203845093,
+          "rhat": 1.0478444119741066,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 4,
+          "ess_bulk": 625.7204523835601,
+          "ess_tail": 1194.143561324675,
+          "rhat": 1.019300669716584,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 5,
+          "ess_bulk": 617.046215371139,
+          "ess_tail": 894.0410341760024,
+          "rhat": 1.0312356477690303,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 6,
+          "ess_bulk": 616.4330114756692,
+          "ess_tail": 1000.5278177230825,
+          "rhat": 1.0217783785678558,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 7,
+          "ess_bulk": 619.6069464142377,
+          "ess_tail": 944.8405234729547,
+          "rhat": 1.0284092434978898,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 8,
+          "ess_bulk": 587.1656612258213,
+          "ess_tail": 1321.4267761488652,
+          "rhat": 1.0332416576404937,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 9,
+          "ess_bulk": 572.1441211058319,
+          "ess_tail": 941.982688728267,
+          "rhat": 1.0372428045022513,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 10,
+          "ess_bulk": 423.37738430461576,
+          "ess_tail": 988.6669264377394,
+          "rhat": 1.0343459290164674,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 11,
+          "ess_bulk": 299.58754492842047,
+          "ess_tail": 578.3715697366456,
+          "rhat": 1.0491267801804653,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 12,
+          "ess_bulk": 561.6805868027567,
+          "ess_tail": 979.9572415477307,
+          "rhat": 1.0235244978570952,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 13,
+          "ess_bulk": 773.0804306624946,
+          "ess_tail": 1035.8372167280997,
+          "rhat": 1.017081103757258,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 14,
+          "ess_bulk": 598.442176403179,
+          "ess_tail": 1069.2682817444993,
+          "rhat": 1.0303269677465199,
+          "constant_chains": 0,
+          "status": "ok"
+        },
+        {
+          "mode": 15,
+          "ess_bulk": 317.64387538548186,
+          "ess_tail": 833.9408442301105,
+          "rhat": 1.0636794552886366,
+          "constant_chains": 0,
+          "status": "ok"
+        }
+      ],
+      "responsibility_bulk_ess_min": 276.2987767030557,
+      "responsibility_tail_ess_min": 578.3715697366456
+    },
+    "primary_observables": [
+      "component_responsibility_0",
+      "component_responsibility_1",
+      "component_responsibility_2",
+      "component_responsibility_3",
+      "component_responsibility_4",
+      "component_responsibility_5",
+      "component_responsibility_6",
+      "component_responsibility_7",
+      "component_responsibility_8",
+      "component_responsibility_9",
+      "component_responsibility_10",
+      "component_responsibility_11",
+      "component_responsibility_12",
+      "component_responsibility_13",
+      "component_responsibility_14",
+      "component_responsibility_15"
+    ],
+    "observables": {
+      "component_responsibility_0": {
+        "ess_bulk": 394.0258745177283,
+        "ess_tail": 861.2965139316307,
+        "rhat": 1.0525360551341072,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_1": {
+        "ess_bulk": 276.2987767030557,
+        "ess_tail": 818.9951554999685,
+        "rhat": 1.0585247885243458,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_2": {
+        "ess_bulk": 588.1940422766371,
+        "ess_tail": 1467.9228816881377,
+        "rhat": 1.023692449784352,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_3": {
+        "ess_bulk": 560.3584392290079,
+        "ess_tail": 917.4125203845093,
+        "rhat": 1.0478444119741066,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_4": {
+        "ess_bulk": 625.7204523835601,
+        "ess_tail": 1194.143561324675,
+        "rhat": 1.019300669716584,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_5": {
+        "ess_bulk": 617.046215371139,
+        "ess_tail": 894.0410341760024,
+        "rhat": 1.0312356477690303,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_6": {
+        "ess_bulk": 616.4330114756692,
+        "ess_tail": 1000.5278177230825,
+        "rhat": 1.0217783785678558,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_7": {
+        "ess_bulk": 619.6069464142377,
+        "ess_tail": 944.8405234729547,
+        "rhat": 1.0284092434978898,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_8": {
+        "ess_bulk": 587.1656612258213,
+        "ess_tail": 1321.4267761488652,
+        "rhat": 1.0332416576404937,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_9": {
+        "ess_bulk": 572.1441211058319,
+        "ess_tail": 941.982688728267,
+        "rhat": 1.0372428045022513,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_10": {
+        "ess_bulk": 423.37738430461576,
+        "ess_tail": 988.6669264377394,
+        "rhat": 1.0343459290164674,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_11": {
+        "ess_bulk": 299.58754492842047,
+        "ess_tail": 578.3715697366456,
+        "rhat": 1.0491267801804653,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_12": {
+        "ess_bulk": 561.6805868027567,
+        "ess_tail": 979.9572415477307,
+        "rhat": 1.0235244978570952,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_13": {
+        "ess_bulk": 773.0804306624946,
+        "ess_tail": 1035.8372167280997,
+        "rhat": 1.017081103757258,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_14": {
+        "ess_bulk": 598.442176403179,
+        "ess_tail": 1069.2682817444993,
+        "rhat": 1.0303269677465199,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_15": {
+        "ess_bulk": 317.64387538548186,
+        "ess_tail": 833.9408442301105,
+        "rhat": 1.0636794552886366,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "log_target_density": {
+        "ess_bulk": 1262.643253557409,
+        "ess_tail": 1242.8817274772719,
+        "rhat": 1.0177218039096105,
+        "constant_chains": 0,
+        "status": "ok"
+      }
+    }
+  },
+  "ode_work": {
+    "status": "available",
+    "count_method": "jax-0.4.38-dopri5-counted-replay-v1",
+    "scope": "all frozen global proposals in burn-in and retained sampling",
+    "augmentation": "position and log-Jacobian in both directions",
+    "position_only_solves": {
+      "status": "not_applicable"
+    },
+    "replay_validation": "all proposed positions and accept/reject decisions matched the timed sampler",
+    "aggregate": {
+      "status": "available",
+      "solves": 10240,
+      "completed_solves": 10240,
+      "steps_mean": 41.833984375,
+      "steps_median": 40.0,
+      "steps_total": 428380,
+      "accepted_steps_mean": 25.475390625,
+      "accepted_steps_median": 25.0,
+      "accepted_steps_total": 260868,
+      "rejected_steps_mean": 16.35859375,
+      "rejected_steps_median": 16.0,
+      "rejected_steps_total": 167512,
+      "nfe_mean": 253.00390625,
+      "nfe_median": 242.0,
+      "nfe_total": 2590760
+    },
+    "directions": {
+      "forward": {
+        "status": "available",
+        "solves": 5120,
+        "completed_solves": 5120,
+        "steps_mean": 37.2509765625,
+        "steps_median": 35.0,
+        "steps_total": 190725,
+        "accepted_steps_mean": 24.5572265625,
+        "accepted_steps_median": 23.0,
+        "accepted_steps_total": 125733,
+        "rejected_steps_mean": 12.69375,
+        "rejected_steps_median": 12.0,
+        "rejected_steps_total": 64992,
+        "nfe_mean": 225.505859375,
+        "nfe_median": 212.0,
+        "nfe_total": 1154590
+      },
+      "inverse": {
+        "status": "available",
+        "solves": 5120,
+        "completed_solves": 5120,
+        "steps_mean": 46.4169921875,
+        "steps_median": 45.0,
+        "steps_total": 237655,
+        "accepted_steps_mean": 26.3935546875,
+        "accepted_steps_median": 26.0,
+        "accepted_steps_total": 135135,
+        "rejected_steps_mean": 20.0234375,
+        "rejected_steps_median": 20.0,
+        "rejected_steps_total": 102520,
+        "nfe_mean": 280.501953125,
+        "nfe_median": 272.0,
+        "nfe_total": 1436170
+      }
+    },
+    "phases": {
+      "burn_in": {
+        "forward": {
+          "status": "available",
+          "solves": 1024,
+          "completed_solves": 1024,
+          "steps_mean": 37.12890625,
+          "steps_median": 36.0,
+          "steps_total": 38020,
+          "accepted_steps_mean": 24.583984375,
+          "accepted_steps_median": 24.0,
+          "accepted_steps_total": 25174,
+          "rejected_steps_mean": 12.544921875,
+          "rejected_steps_median": 12.0,
+          "rejected_steps_total": 12846,
+          "nfe_mean": 224.7734375,
+          "nfe_median": 218.0,
+          "nfe_total": 230168
+        },
+        "inverse": {
+          "status": "available",
+          "solves": 1024,
+          "completed_solves": 1024,
+          "steps_mean": 47.421875,
+          "steps_median": 46.0,
+          "steps_total": 48560,
+          "accepted_steps_mean": 27.1240234375,
+          "accepted_steps_median": 26.0,
+          "accepted_steps_total": 27775,
+          "rejected_steps_mean": 20.2978515625,
+          "rejected_steps_median": 20.0,
+          "rejected_steps_total": 20785,
+          "nfe_mean": 286.53125,
+          "nfe_median": 278.0,
+          "nfe_total": 293408
+        }
+      },
+      "retained": {
+        "forward": {
+          "status": "available",
+          "solves": 4096,
+          "completed_solves": 4096,
+          "steps_mean": 37.281494140625,
+          "steps_median": 35.0,
+          "steps_total": 152705,
+          "accepted_steps_mean": 24.550537109375,
+          "accepted_steps_median": 23.0,
+          "accepted_steps_total": 100559,
+          "rejected_steps_mean": 12.73095703125,
+          "rejected_steps_median": 12.0,
+          "rejected_steps_total": 52146,
+          "nfe_mean": 225.68896484375,
+          "nfe_median": 212.0,
+          "nfe_total": 924422
+        },
+        "inverse": {
+          "status": "available",
+          "solves": 4096,
+          "completed_solves": 4096,
+          "steps_mean": 46.165771484375,
+          "steps_median": 45.0,
+          "steps_total": 189095,
+          "accepted_steps_mean": 26.2109375,
+          "accepted_steps_median": 26.0,
+          "accepted_steps_total": 107360,
+          "rejected_steps_mean": 19.954833984375,
+          "rejected_steps_median": 20.0,
+          "rejected_steps_total": 81735,
+          "nfe_mean": 278.99462890625,
+          "nfe_median": 272.0,
+          "nfe_total": 1142762
+        }
+      }
+    }
+  }
+}

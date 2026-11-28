@@ -1,0 +1,1 @@
+The counted ODE solver in [ode_work.py](../mfm_comparison/ode_work.py) follows the Dormand–Prince loop from JAX 0.4.38, Copyright 2018 The JAX Authors. The applicable third-party license is [Apache License 2.0](Apache-2.0.txt).

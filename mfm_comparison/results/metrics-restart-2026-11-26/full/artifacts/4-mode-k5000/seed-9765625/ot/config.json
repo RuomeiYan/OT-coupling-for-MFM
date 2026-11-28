@@ -1,0 +1,46 @@
+{
+  "example": "4-mode",
+  "pairing": "ot",
+  "out": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-9765625/.ot-cw6t4lvv/run",
+  "fixed_bank": null,
+  "seed": 9765625,
+  "train_steps": 5000,
+  "k_q": 5000,
+  "particles": 128,
+  "width": 128,
+  "fourier": 128,
+  "mala_step": 0.2,
+  "eval_samples": 12800,
+  "hutchs": false,
+  "anneal_ess": 0.95,
+  "sigma": 0.0001,
+  "learning_rate": 0.001,
+  "rtol": 1e-05,
+  "atol": 1e-05,
+  "burn": 0,
+  "draws": 0,
+  "production_local_steps": 5,
+  "dim": 2,
+  "target_centers": [
+    [
+      8.0,
+      8.0
+    ],
+    [
+      8.0,
+      -8.0
+    ],
+    [
+      -8.0,
+      8.0
+    ],
+    [
+      -8.0,
+      -8.0
+    ]
+  ],
+  "annealing_base": "isotropic Gaussian (scale 16)",
+  "reference_scale": 1.0,
+  "backend": "cpu",
+  "jax_version": "0.4.38"
+}

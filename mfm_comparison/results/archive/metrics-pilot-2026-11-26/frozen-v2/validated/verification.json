@@ -1,0 +1,14 @@
+{
+  "4-mode-k5000/seed-1/iid.json": {
+    "trajectory_matches": false,
+    "solver_work_recovered": false
+  },
+  "4-mode-k5000/seed-1/original.json": {
+    "trajectory_matches": true,
+    "solver_work_recovered": true
+  },
+  "4-mode-k5000/seed-1/ot.json": {
+    "trajectory_matches": true,
+    "solver_work_recovered": true
+  }
+}

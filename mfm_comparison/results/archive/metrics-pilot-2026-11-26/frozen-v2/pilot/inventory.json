@@ -1,0 +1,151 @@
+{
+  "protocol": {
+    "budget": {
+      "chains": 16,
+      "burn": 32,
+      "draws": 64,
+      "production_local_steps": 5
+    },
+    "exclusive_timing": true
+  },
+  "started_utc": "2026-11-27T02:16:17.302858+00:00",
+  "filters": {
+    "rows": [
+      "4-mode-k5000",
+      "4-mode-k10",
+      "16-mode-k5000",
+      "16-mode-k10"
+    ],
+    "seeds": []
+  },
+  "jobs": [
+    {
+      "row": "4-mode-k5000",
+      "seed": 1,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/records/4-mode-k5000/seed-1/original.json",
+      "checkpoint": "mfm_reproduction/results/full/4-mode-k5000/seed-1.msgpack",
+      "training_record": "mfm_comparison/results/full/records/4-mode-k5000/seed-1/original.json",
+      "log": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/logs/4-mode-k5000/seed-1/original.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 1,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/records/4-mode-k5000/seed-1/iid.json",
+      "checkpoint": "mfm_comparison/results/full/artifacts/4-mode-k5000/seed-1/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/full/records/4-mode-k5000/seed-1/iid.json",
+      "log": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/logs/4-mode-k5000/seed-1/iid.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 1,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/records/4-mode-k5000/seed-1/ot.json",
+      "checkpoint": "mfm_comparison/results/full/artifacts/4-mode-k5000/seed-1/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/full/records/4-mode-k5000/seed-1/ot.json",
+      "log": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/logs/4-mode-k5000/seed-1/ot.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 1,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/records/4-mode-k10/seed-1/original.json",
+      "checkpoint": "mfm_reproduction/results/full/4-mode-k10/seed-1.msgpack",
+      "training_record": "mfm_comparison/results/full/records/4-mode-k10/seed-1/original.json",
+      "log": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/logs/4-mode-k10/seed-1/original.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 1,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/records/4-mode-k10/seed-1/iid.json",
+      "checkpoint": "mfm_comparison/results/full/artifacts/4-mode-k10/seed-1/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/full/records/4-mode-k10/seed-1/iid.json",
+      "log": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/logs/4-mode-k10/seed-1/iid.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 1,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/records/4-mode-k10/seed-1/ot.json",
+      "checkpoint": "mfm_comparison/results/full/artifacts/4-mode-k10/seed-1/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/full/records/4-mode-k10/seed-1/ot.json",
+      "log": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/logs/4-mode-k10/seed-1/ot.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 1,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/records/16-mode-k5000/seed-1/original.json",
+      "checkpoint": "mfm_reproduction/results/full/16-mode-k5000/seed-1.msgpack",
+      "training_record": "mfm_comparison/results/full/records/16-mode-k5000/seed-1/original.json",
+      "log": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/logs/16-mode-k5000/seed-1/original.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 1,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/records/16-mode-k5000/seed-1/iid.json",
+      "checkpoint": "mfm_comparison/results/full/artifacts/16-mode-k5000/seed-1/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/full/records/16-mode-k5000/seed-1/iid.json",
+      "log": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/logs/16-mode-k5000/seed-1/iid.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 1,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/records/16-mode-k5000/seed-1/ot.json",
+      "checkpoint": "mfm_comparison/results/full/artifacts/16-mode-k5000/seed-1/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/full/records/16-mode-k5000/seed-1/ot.json",
+      "log": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/logs/16-mode-k5000/seed-1/ot.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 1,
+      "method": "original",
+      "status": "missing",
+      "output": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/records/16-mode-k10/seed-1/original.json",
+      "reason": "Saved original training record or checkpoint is missing at mfm_reproduction/results/full/16-mode-k10"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 1,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/records/16-mode-k10/seed-1/iid.json",
+      "checkpoint": "mfm_comparison/results/full/artifacts/16-mode-k10/seed-1/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/full/records/16-mode-k10/seed-1/iid.json",
+      "log": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/logs/16-mode-k10/seed-1/iid.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 1,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/records/16-mode-k10/seed-1/ot.json",
+      "checkpoint": "mfm_comparison/results/full/artifacts/16-mode-k10/seed-1/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/full/records/16-mode-k10/seed-1/ot.json",
+      "log": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/logs/16-mode-k10/seed-1/ot.log"
+    }
+  ],
+  "counts": {
+    "completed": 11,
+    "missing": 1
+  },
+  "report": {
+    "status": "completed",
+    "directory": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/report",
+    "log": "mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/logs/report.log"
+  },
+  "finished_utc": "2026-11-27T02:31:06.039719+00:00"
+}

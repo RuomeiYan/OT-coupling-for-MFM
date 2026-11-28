@@ -1,0 +1,16 @@
+{
+  "case": "gaussian-mixture",
+  "condition": "16-mode-k5000",
+  "seed": 1,
+  "method": "original",
+  "timing_scope": "author diagnostics, resampling and plots",
+  "metrics": {
+    "mean_log_density": -6.171127105708478,
+    "ksd_u": 0.0035301589405999684,
+    "ksd_v": 0.0038718775946660292,
+    "mmd": 0.020918783527434273,
+    "training_seconds": 134.89364385604858,
+    "wall_seconds": 221.15102395880967
+  },
+  "details": "../../../../../../mfm_reproduction/results/full/16-mode-k5000/seed-1.json"
+}

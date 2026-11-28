@@ -1,0 +1,129 @@
+{
+  "case": "4-mode",
+  "condition": "4-mode-k10",
+  "seed": 9765625,
+  "method": "iid",
+  "timing_scope": "paired report setup, training, evaluation and optional frozen sampling",
+  "metrics": {
+    "ksd_u": 0.005857754372778916,
+    "ksd_v": 0.00619364967638149,
+    "mmd": 0.0021424462017568813,
+    "mean_log_density": -4.376830247772095,
+    "training_seconds": 591.7061228333041,
+    "assignment_seconds": 0.0,
+    "wall_seconds": 677.2441591671668,
+    "global_acceptance": 0.3117772577092511,
+    "ode_steps": null,
+    "ess_per_total_second": null
+  },
+  "details": "../../../artifacts/4-mode-k10/seed-9765625/iid/independent/summary.json",
+  "execution": {
+    "session": "f192bc90e2b14fcc82bef33b5d4e6101",
+    "attempt": "479c3891a87c44509a34762f6f37a3ea",
+    "worker_limit": 1,
+    "started_at": "2026-11-27T14:53:20.849275+00:00",
+    "finished_at": "2026-11-27T15:04:40.329984+00:00",
+    "overlapped_with": [],
+    "reused_artifact": false,
+    "timing_valid": true
+  },
+  "timing_contexts": {
+    "training_seconds": {
+      "scope": "report MFM training timer with assignment when applicable",
+      "budget": {
+        "training_updates": 5000,
+        "training_particles": 128,
+        "local_updates_before_global": 10,
+        "hidden_width": 128
+      },
+      "environment": {
+        "host_id": "local-cpu-host-1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "logical_cpus": 10,
+        "python": "3.11.12",
+        "backend": "cpu",
+        "package_versions": {
+          "jax": "0.4.38",
+          "jaxlib": "0.4.38",
+          "numpy": "1.26.4",
+          "scipy": "1.17.1"
+        },
+        "thread_settings": {
+          "JAX_PLATFORMS": "cpu",
+          "XLA_FLAGS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        }
+      },
+      "exclusive": true
+    },
+    "wall_seconds": {
+      "scope": "report MFM setup, training, evaluation and optional frozen cycles",
+      "budget": {
+        "training_updates": 5000,
+        "training_particles": 128,
+        "local_updates_before_global": 10,
+        "hidden_width": 128,
+        "direct_flow_draws": 12800,
+        "frozen_draws": 0,
+        "frozen_burn": 0
+      },
+      "environment": {
+        "host_id": "local-cpu-host-1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "logical_cpus": 10,
+        "python": "3.11.12",
+        "backend": "cpu",
+        "package_versions": {
+          "jax": "0.4.38",
+          "jaxlib": "0.4.38",
+          "numpy": "1.26.4",
+          "scipy": "1.17.1"
+        },
+        "thread_settings": {
+          "JAX_PLATFORMS": "cpu",
+          "XLA_FLAGS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        }
+      },
+      "exclusive": true
+    },
+    "assignment_seconds": {
+      "scope": "minibatch assignment within report MFM training",
+      "budget": {
+        "training_updates": 5000,
+        "training_particles": 128,
+        "local_updates_before_global": 10,
+        "hidden_width": 128
+      },
+      "environment": {
+        "host_id": "local-cpu-host-1",
+        "platform": "macOS-15.6.1-arm64-arm-64bit",
+        "logical_cpus": 10,
+        "python": "3.11.12",
+        "backend": "cpu",
+        "package_versions": {
+          "jax": "0.4.38",
+          "jaxlib": "0.4.38",
+          "numpy": "1.26.4",
+          "scipy": "1.17.1"
+        },
+        "thread_settings": {
+          "JAX_PLATFORMS": "cpu",
+          "XLA_FLAGS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        }
+      },
+      "exclusive": true
+    }
+  },
+  "direct_flow_protocol": {
+    "draws": 12800,
+    "estimators": "upstream direct-flow RBF MMD and IMQ KSD U/V"
+  }
+}

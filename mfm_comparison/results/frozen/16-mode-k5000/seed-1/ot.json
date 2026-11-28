@@ -1,0 +1,263 @@
+{
+  "case": "gaussian-mixture",
+  "condition": "16-mode-k5000",
+  "method": "ot",
+  "seed": 1,
+  "timing_scope": "common frozen kernel with burn-in",
+  "burn": 32,
+  "local_moves_per_global": 5,
+  "sampling_seconds_including_burn": 33.47559566562995,
+  "local_acceptance": 0.9525390770286322,
+  "metrics": {
+    "bulk_ess": 128.54136980544197,
+    "tail_ess": 138.39607639717977,
+    "rhat": 1.1239017350560685,
+    "mode_switches": 347,
+    "mode_weight_tv": 0.06903231773861339,
+    "global_acceptance": 0.3115234375,
+    "ess_per_sampling_second": 3.8398531004309477
+  },
+  "diagnostics": {
+    "draws": 64,
+    "chains": 16,
+    "dimension": 2,
+    "coordinates": {
+      "undefined_counts": {
+        "ess_bulk": 0,
+        "ess_tail": 0,
+        "rhat": 0
+      },
+      "coordinates_with_constant_chains": 0,
+      "bulk_ess_min": 159.1157760839775,
+      "bulk_ess_median": 164.96992779035787,
+      "tail_ess_min": 331.6875364823285,
+      "tail_ess_median": 338.8766513582262,
+      "rhat_max": 1.0935804218637226
+    },
+    "mode": {
+      "target_weights": [
+        0.035351715891409966,
+        0.09187690720763735,
+        0.04448169478852385,
+        0.0854541594718315,
+        0.022061388243649692,
+        0.0511146578108719,
+        0.10321925879551824,
+        0.08821939608888306,
+        0.013717498283523767,
+        0.04038448889272782,
+        0.05263558410179643,
+        0.08253914186554673,
+        0.04796651100251768,
+        0.03596625959533908,
+        0.04538396898749387,
+        0.1596273689727291
+      ],
+      "estimated_weights": [
+        0.021483213205882368,
+        0.09515250840141404,
+        0.04204517300097305,
+        0.0909872016166171,
+        0.018354506372850247,
+        0.056047092166036316,
+        0.081256629770573,
+        0.1024303688789149,
+        0.011268859590924708,
+        0.06568322496907196,
+        0.06000758378316268,
+        0.08033188172624965,
+        0.052232642868179247,
+        0.040109659226822025,
+        0.04266387500014831,
+        0.13994557942218055
+      ],
+      "weight_total_variation": 0.06903231773861339,
+      "map_mode_occupancy": [
+        0.0224609375,
+        0.09375,
+        0.0400390625,
+        0.0908203125,
+        0.0185546875,
+        0.056640625,
+        0.080078125,
+        0.1015625,
+        0.0068359375,
+        0.0654296875,
+        0.060546875,
+        0.080078125,
+        0.0537109375,
+        0.041015625,
+        0.046875,
+        0.1416015625
+      ],
+      "map_mode_switches_by_chain": [
+        18,
+        21,
+        25,
+        21,
+        27,
+        15,
+        21,
+        13,
+        32,
+        26,
+        28,
+        28,
+        11,
+        21,
+        14,
+        26
+      ],
+      "map_modes_visited_by_chain": [
+        9,
+        10,
+        12,
+        9,
+        15,
+        9,
+        14,
+        9,
+        12,
+        13,
+        11,
+        14,
+        7,
+        12,
+        10,
+        14
+      ]
+    },
+    "primary_observables": [
+      "component_responsibility_0",
+      "component_responsibility_1",
+      "component_responsibility_2",
+      "component_responsibility_3",
+      "component_responsibility_4",
+      "component_responsibility_5",
+      "component_responsibility_6",
+      "component_responsibility_7",
+      "component_responsibility_8",
+      "component_responsibility_9",
+      "component_responsibility_10",
+      "component_responsibility_11",
+      "component_responsibility_12",
+      "component_responsibility_13",
+      "component_responsibility_14",
+      "component_responsibility_15"
+    ],
+    "observables": {
+      "component_responsibility_0": {
+        "ess_bulk": 166.15105520373834,
+        "ess_tail": 448.29676307955964,
+        "rhat": 1.0805061709115886,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_1": {
+        "ess_bulk": 157.4189293645782,
+        "ess_tail": 303.0416932849584,
+        "rhat": 1.0958403212955574,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_2": {
+        "ess_bulk": 186.3337902972828,
+        "ess_tail": 276.4577558199885,
+        "rhat": 1.114563865201856,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_3": {
+        "ess_bulk": 146.90826209750165,
+        "ess_tail": 376.07962645670113,
+        "rhat": 1.090948909403239,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_4": {
+        "ess_bulk": 238.58424422361034,
+        "ess_tail": 541.7275359817947,
+        "rhat": 1.0648903250485586,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_5": {
+        "ess_bulk": 170.67533050016888,
+        "ess_tail": 266.04628643464423,
+        "rhat": 1.081008618779641,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_6": {
+        "ess_bulk": 176.58658736470596,
+        "ess_tail": 337.392665062925,
+        "rhat": 1.0675630269938845,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_7": {
+        "ess_bulk": 212.8319334398869,
+        "ess_tail": 418.94314593204194,
+        "rhat": 1.0903196375092905,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_8": {
+        "ess_bulk": 153.42351448727658,
+        "ess_tail": 297.6459022116502,
+        "rhat": 1.079670071328706,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_9": {
+        "ess_bulk": 176.70064214232096,
+        "ess_tail": 176.45441844341653,
+        "rhat": 1.0648539739386398,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_10": {
+        "ess_bulk": 162.69697149887838,
+        "ess_tail": 346.0657662341239,
+        "rhat": 1.0928750160893135,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_11": {
+        "ess_bulk": 128.54136980544197,
+        "ess_tail": 138.39607639717977,
+        "rhat": 1.1239017350560685,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_12": {
+        "ess_bulk": 184.40308111195486,
+        "ess_tail": 270.6642861752242,
+        "rhat": 1.0751872715441353,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_13": {
+        "ess_bulk": 163.56424855662945,
+        "ess_tail": 341.0058481118227,
+        "rhat": 1.0742053336924868,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_14": {
+        "ess_bulk": 157.8085001648712,
+        "ess_tail": 235.06183126863226,
+        "rhat": 1.0768251619467193,
+        "constant_chains": 0,
+        "status": "ok"
+      },
+      "component_responsibility_15": {
+        "ess_bulk": 149.64757672737832,
+        "ess_tail": 294.90393523605275,
+        "rhat": 1.1174518951288794,
+        "constant_chains": 0,
+        "status": "ok"
+      }
+    }
+  }
+}

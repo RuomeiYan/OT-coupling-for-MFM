@@ -1,0 +1,58 @@
+Earlier queue entries (timestamps were not recorded by the launcher):
+Completed earlier 16-mode-k5000 seed 1
+Summary mfm_reproduction/results/full/summary.json
+Running 4-mode-k10 seed 1 original. Log mfm_comparison/results/quick/logs/4-mode-k10/seed-1/original.log
+Running 4-mode-k10 seed 1 iid. Log mfm_comparison/results/quick/logs/4-mode-k10/seed-1/iid.log
+Running 4-mode-k10 seed 1 ot. Log mfm_comparison/results/quick/logs/4-mode-k10/seed-1/ot.log
+Running 4-mode-k5000 seed 1 original. Log mfm_comparison/results/full/logs/4-mode-k5000/seed-1/original.log
+Running 4-mode-k5000 seed 1 iid. Log mfm_comparison/results/full/logs/4-mode-k5000/seed-1/iid.log
+Running 4-mode-k5000 seed 1 ot. Log mfm_comparison/results/full/logs/4-mode-k5000/seed-1/ot.log
+Running 4-mode-k5000 seed 1 (mfm_reproduction/results/full/4-mode-k5000/seed-1.log)
+Kept mfm_reproduction/results/full/4-mode-k5000/seed-1.json
+Saved mfm_reproduction/results/full/4-mode-k5000/seed-1.msgpack
+Summary mfm_reproduction/results/full/summary.json
+results/frozen/4-mode-k5000/seed-1/original.json
+results/frozen/4-mode-k5000/seed-1/iid.json
+results/frozen/4-mode-k5000/seed-1/ot.json
+Running 4-mode-k10 seed 1 original. Log mfm_comparison/results/full/logs/4-mode-k10/seed-1/original.log
+[2026-11-26T17:38:16-07:00] Live queue timestamp capture started (America/Vancouver).
+[2026-11-26T17:45:38-07:00] Running 4-mode-k10 seed 1 iid. Log mfm_comparison/results/full/logs/4-mode-k10/seed-1/iid.log
+[2026-11-26T17:57:13-07:00] Running 4-mode-k10 seed 1 ot. Log mfm_comparison/results/full/logs/4-mode-k10/seed-1/ot.log
+[2026-11-26T18:01:37-07:00] Parallelism probe scheduled after the active 4-mode-k10 seed 1 finishes.
+[2026-11-26T18:04:00-07:00 America/Vancouver] Cancelled the parallelism probe; the active experiment queue stays serial.
+[2026-11-26T18:19:01-07:00] Frozen pilot 4-mode-k10 seed 1 original. Log mfm_comparison/results/full/logs/4-mode-k10/seed-1/frozen-original.log
+[2026-11-26T18:19:36-07:00] Frozen pilot 4-mode-k10 seed 1 iid. Log mfm_comparison/results/full/logs/4-mode-k10/seed-1/frozen-iid.log
+[2026-11-26T18:20:11-07:00] Frozen pilot 4-mode-k10 seed 1 ot. Log mfm_comparison/results/full/logs/4-mode-k10/seed-1/frozen-ot.log
+[2026-11-26T18:20:41-07:00] Running 16-mode-k5000 seed 1 original. Log mfm_comparison/results/full/logs/16-mode-k5000/seed-1/original.log
+[2026-11-26T18:20:41-07:00] Running 16-mode-k5000 seed 1 iid. Log mfm_comparison/results/full/logs/16-mode-k5000/seed-1/iid.log
+[2026-11-26T18:22:41-07:00] Running 16-mode-k5000 seed 1 ot. Log mfm_comparison/results/full/logs/16-mode-k5000/seed-1/ot.log
+[2026-11-26T18:26:42-07:00] Frozen pilot 16-mode-k5000 seed 1 original. Log mfm_comparison/results/full/logs/16-mode-k5000/seed-1/frozen-original.log
+[2026-11-26T18:27:22-07:00] Frozen pilot 16-mode-k5000 seed 1 iid. Log mfm_comparison/results/full/logs/16-mode-k5000/seed-1/frozen-iid.log
+[2026-11-26T18:28:03-07:00] Frozen pilot 16-mode-k5000 seed 1 ot. Log mfm_comparison/results/full/logs/16-mode-k5000/seed-1/frozen-ot.log
+[2026-11-26T18:28:40-07:00] Running 16-mode-k10 seed 1 original. Log mfm_comparison/results/full/logs/16-mode-k10/seed-1/original.log
+[2026-11-26T18:45:32-07:00] Running 16-mode-k10 seed 1 iid. Log mfm_comparison/results/full/logs/16-mode-k10/seed-1/iid.log
+[2026-11-26T19:01:44-07:00] Running 16-mode-k10 seed 1 ot. Log mfm_comparison/results/full/logs/16-mode-k10/seed-1/ot.log
+[2026-11-26T19:05:31-07:00 America/Vancouver] Scheduled checkpoint-only evaluation after the active 16-mode-k10 seed 1 triplet finishes.
+[2026-11-26T19:15:46-07:00] Running the matched four-mode checkpoint integration test between serial study jobs.
+[2026-11-26T19:15:56-07:00] 4-mode-k5000 seed 1 original completed
+[2026-11-26T19:16:07-07:00] 4-mode-k5000 seed 1 iid completed
+[2026-11-26T19:16:16-07:00] 4-mode-k5000 seed 1 ot completed
+[2026-11-26T19:16:17-07:00] mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/integration-seed-1/inventory.json
+[2026-11-26T19:16:17-07:00] Matched checkpoint smoke test passed. Evaluating all available saved study checkpoints next.
+[2026-11-26T19:17:00-07:00] 4-mode-k5000 seed 1 original completed
+[2026-11-26T19:17:44-07:00] 4-mode-k5000 seed 1 iid completed
+[2026-11-26T19:18:30-07:00] 4-mode-k5000 seed 1 ot completed
+[2026-11-26T19:19:35-07:00] 4-mode-k10 seed 1 original completed
+[2026-11-26T19:20:41-07:00] 4-mode-k10 seed 1 iid completed
+[2026-11-26T19:21:31-07:00] 4-mode-k10 seed 1 ot completed
+[2026-11-26T19:22:48-07:00] 16-mode-k5000 seed 1 original completed
+[2026-11-26T19:24:06-07:00] 16-mode-k5000 seed 1 iid completed
+[2026-11-26T19:25:16-07:00] 16-mode-k5000 seed 1 ot completed
+[2026-11-26T19:25:16-07:00] 16-mode-k10 seed 1 original missing
+[2026-11-26T19:26:32-07:00] 16-mode-k10 seed 1 iid completed
+[2026-11-26T19:27:39-07:00] 16-mode-k10 seed 1 ot completed
+[2026-11-26T19:31:06-07:00] mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/inventory.json
+[2026-11-26T19:46:40-07:00] Frozen pilot 16-mode-k10 seed 1 original. Log mfm_comparison/results/full/logs/16-mode-k10/seed-1/frozen-original.log
+[2026-11-26T19:47:21-07:00] Frozen pilot 16-mode-k10 seed 1 iid. Log mfm_comparison/results/full/logs/16-mode-k10/seed-1/frozen-iid.log
+[2026-11-26T19:48:01-07:00] Frozen pilot 16-mode-k10 seed 1 ot. Log mfm_comparison/results/full/logs/16-mode-k10/seed-1/frozen-ot.log
+[2026-11-26T19:48:36-07:00 America/Vancouver] Completed row/seed. Handing off queue for restart with extended metrics.

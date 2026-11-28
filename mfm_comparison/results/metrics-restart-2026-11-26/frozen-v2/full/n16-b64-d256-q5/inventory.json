@@ -1,0 +1,1242 @@
+{
+  "protocol": {
+    "budget": {
+      "chains": 16,
+      "burn": 64,
+      "draws": 256,
+      "production_local_steps": 5
+    },
+    "exclusive_timing": true
+  },
+  "training_sources": {
+    "comparison_root": "mfm_comparison/results/metrics-restart-2026-11-26/full",
+    "baseline_root": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full",
+    "quick": false
+  },
+  "started_utc": "2026-11-28T02:54:12.209199+00:00",
+  "filters": {
+    "rows": [
+      "16-mode-k10"
+    ],
+    "seeds": [
+      3486784401
+    ],
+    "methods": [
+      "original",
+      "iid",
+      "ot"
+    ]
+  },
+  "jobs": [
+    {
+      "row": "4-mode-k5000",
+      "seed": 1,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-1/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k5000/seed-1.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-1/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-1/original.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 1,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-1/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-1/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-1/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-1/iid.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 1,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-1/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-1/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-1/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-1/ot.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 1,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-1/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k10/seed-1.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-1/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-1/original.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 1,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-1/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-1/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-1/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-1/iid.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 1,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-1/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-1/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-1/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-1/ot.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 1,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-1/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k5000/seed-1.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-1/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-1/original.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 1,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-1/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-1/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-1/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-1/iid.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 1,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-1/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-1/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-1/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-1/ot.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 1,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-1/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k10/seed-1.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-1/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-1/original.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 1,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-1/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-1/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-1/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-1/iid.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 1,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-1/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-1/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-1/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-1/ot.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 0,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-0/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k5000/seed-0.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-0/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-0/original.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 0,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-0/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-0/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-0/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-0/iid.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 0,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-0/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-0/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-0/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-0/ot.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 0,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-0/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k10/seed-0.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-0/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-0/original.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 0,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-0/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-0/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-0/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-0/iid.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 0,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-0/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-0/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-0/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-0/ot.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 0,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-0/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k5000/seed-0.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-0/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-0/original.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 0,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-0/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-0/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-0/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-0/iid.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 0,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-0/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-0/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-0/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-0/ot.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 0,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-0/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k10/seed-0.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-0/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-0/original.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 0,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-0/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-0/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-0/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-0/iid.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 0,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-0/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-0/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-0/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-0/ot.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 1024,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-1024/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k5000/seed-1024.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-1024/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-1024/original.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 1024,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-1024/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-1024/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-1024/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-1024/iid.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 1024,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-1024/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-1024/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-1024/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-1024/ot.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 1024,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-1024/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k10/seed-1024.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-1024/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-1024/original.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 1024,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-1024/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-1024/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-1024/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-1024/iid.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 1024,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-1024/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-1024/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-1024/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-1024/ot.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 1024,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-1024/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k5000/seed-1024.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-1024/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-1024/original.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 1024,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-1024/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-1024/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-1024/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-1024/iid.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 1024,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-1024/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-1024/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-1024/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-1024/ot.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 1024,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-1024/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k10/seed-1024.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-1024/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-1024/original.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 1024,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-1024/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-1024/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-1024/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-1024/iid.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 1024,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-1024/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-1024/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-1024/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-1024/ot.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 59049,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-59049/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k5000/seed-59049.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-59049/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-59049/original.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 59049,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-59049/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-59049/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-59049/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-59049/iid.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 59049,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-59049/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-59049/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-59049/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-59049/ot.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 59049,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-59049/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k10/seed-59049.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-59049/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-59049/original.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 59049,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-59049/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-59049/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-59049/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-59049/iid.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 59049,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-59049/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-59049/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-59049/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-59049/ot.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 59049,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-59049/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k5000/seed-59049.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-59049/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-59049/original.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 59049,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-59049/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-59049/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-59049/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-59049/iid.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 59049,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-59049/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-59049/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-59049/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-59049/ot.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 59049,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-59049/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k10/seed-59049.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-59049/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-59049/original.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 59049,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-59049/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-59049/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-59049/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-59049/iid.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 59049,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-59049/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-59049/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-59049/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-59049/ot.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 1048576,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-1048576/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k5000/seed-1048576.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-1048576/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-1048576/original.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 1048576,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-1048576/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-1048576/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-1048576/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-1048576/iid.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 1048576,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-1048576/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-1048576/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-1048576/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-1048576/ot.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 1048576,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-1048576/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k10/seed-1048576.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-1048576/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-1048576/original.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 1048576,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-1048576/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-1048576/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-1048576/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-1048576/iid.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 1048576,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-1048576/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-1048576/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-1048576/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-1048576/ot.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 1048576,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-1048576/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k5000/seed-1048576.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-1048576/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-1048576/original.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 1048576,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-1048576/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-1048576/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-1048576/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-1048576/iid.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 1048576,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-1048576/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-1048576/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-1048576/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-1048576/ot.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 1048576,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-1048576/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k10/seed-1048576.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-1048576/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-1048576/original.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 1048576,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-1048576/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-1048576/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-1048576/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-1048576/iid.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 1048576,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-1048576/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-1048576/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-1048576/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-1048576/ot.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 9765625,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-9765625/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k5000/seed-9765625.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-9765625/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-9765625/original.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 9765625,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-9765625/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-9765625/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-9765625/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-9765625/iid.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 9765625,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-9765625/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-9765625/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-9765625/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-9765625/ot.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 9765625,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-9765625/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k10/seed-9765625.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-9765625/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-9765625/original.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 9765625,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-9765625/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-9765625/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-9765625/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-9765625/iid.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 9765625,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-9765625/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-9765625/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-9765625/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-9765625/ot.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 9765625,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-9765625/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k5000/seed-9765625.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-9765625/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-9765625/original.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 9765625,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-9765625/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-9765625/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-9765625/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-9765625/iid.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 9765625,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-9765625/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-9765625/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-9765625/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-9765625/ot.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 9765625,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-9765625/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k10/seed-9765625.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-9765625/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-9765625/original.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 9765625,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-9765625/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-9765625/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-9765625/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-9765625/iid.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 9765625,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-9765625/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-9765625/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-9765625/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-9765625/ot.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 60466176,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-60466176/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k5000/seed-60466176.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-60466176/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-60466176/original.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 60466176,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-60466176/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-60466176/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-60466176/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-60466176/iid.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 60466176,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-60466176/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-60466176/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-60466176/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-60466176/ot.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 60466176,
+      "method": "original",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-60466176/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k10/seed-60466176.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-60466176/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-60466176/original.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 60466176,
+      "method": "iid",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-60466176/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-60466176/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-60466176/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-60466176/iid.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 60466176,
+      "method": "ot",
+      "status": "existing",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-60466176/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-60466176/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-60466176/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-60466176/ot.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 60466176,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-60466176/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k5000/seed-60466176.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-60466176/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-60466176/original.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 60466176,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-60466176/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-60466176/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-60466176/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-60466176/iid.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 60466176,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-60466176/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-60466176/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-60466176/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-60466176/ot.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 60466176,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-60466176/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k10/seed-60466176.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-60466176/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-60466176/original.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 60466176,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-60466176/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-60466176/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-60466176/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-60466176/iid.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 60466176,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-60466176/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-60466176/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-60466176/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-60466176/ot.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 282475249,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-282475249/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k5000/seed-282475249.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-282475249/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-282475249/original.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 282475249,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-282475249/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-282475249/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-282475249/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-282475249/iid.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 282475249,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-282475249/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-282475249/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-282475249/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-282475249/ot.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 282475249,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-282475249/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k10/seed-282475249.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-282475249/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-282475249/original.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 282475249,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-282475249/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-282475249/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-282475249/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-282475249/iid.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 282475249,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-282475249/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-282475249/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-282475249/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-282475249/ot.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 282475249,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-282475249/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k5000/seed-282475249.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-282475249/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-282475249/original.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 282475249,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-282475249/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-282475249/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-282475249/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-282475249/iid.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 282475249,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-282475249/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-282475249/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-282475249/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-282475249/ot.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 282475249,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-282475249/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k10/seed-282475249.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-282475249/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-282475249/original.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 282475249,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-282475249/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-282475249/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-282475249/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-282475249/iid.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 282475249,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-282475249/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-282475249/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-282475249/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-282475249/ot.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 1073741824,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-1073741824/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k5000/seed-1073741824.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-1073741824/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-1073741824/original.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 1073741824,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-1073741824/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-1073741824/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-1073741824/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-1073741824/iid.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 1073741824,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-1073741824/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-1073741824/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-1073741824/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-1073741824/ot.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 1073741824,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-1073741824/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k10/seed-1073741824.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-1073741824/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-1073741824/original.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 1073741824,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-1073741824/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-1073741824/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-1073741824/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-1073741824/iid.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 1073741824,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-1073741824/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-1073741824/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-1073741824/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-1073741824/ot.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 1073741824,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-1073741824/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k5000/seed-1073741824.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-1073741824/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-1073741824/original.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 1073741824,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-1073741824/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-1073741824/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-1073741824/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-1073741824/iid.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 1073741824,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-1073741824/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-1073741824/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-1073741824/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-1073741824/ot.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 1073741824,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-1073741824/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k10/seed-1073741824.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-1073741824/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-1073741824/original.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 1073741824,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-1073741824/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-1073741824/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-1073741824/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-1073741824/iid.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 1073741824,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-1073741824/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-1073741824/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-1073741824/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-1073741824/ot.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 3486784401,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-3486784401/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k5000/seed-3486784401.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-3486784401/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-3486784401/original.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 3486784401,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-3486784401/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-3486784401/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-3486784401/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-3486784401/iid.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 3486784401,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k5000/seed-3486784401/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k5000/seed-3486784401/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k5000/seed-3486784401/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k5000/seed-3486784401/ot.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 3486784401,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-3486784401/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/4-mode-k10/seed-3486784401.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-3486784401/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-3486784401/original.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 3486784401,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-3486784401/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-3486784401/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-3486784401/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-3486784401/iid.log"
+    },
+    {
+      "row": "4-mode-k10",
+      "seed": 3486784401,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/4-mode-k10/seed-3486784401/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/4-mode-k10/seed-3486784401/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/4-mode-k10/seed-3486784401/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/4-mode-k10/seed-3486784401/ot.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 3486784401,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-3486784401/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k5000/seed-3486784401.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-3486784401/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-3486784401/original.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 3486784401,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-3486784401/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-3486784401/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-3486784401/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-3486784401/iid.log"
+    },
+    {
+      "row": "16-mode-k5000",
+      "seed": 3486784401,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k5000/seed-3486784401/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k5000/seed-3486784401/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k5000/seed-3486784401/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k5000/seed-3486784401/ot.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 3486784401,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-3486784401/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/baseline/full/16-mode-k10/seed-3486784401.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-3486784401/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-3486784401/original.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 3486784401,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-3486784401/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-3486784401/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-3486784401/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-3486784401/iid.log"
+    },
+    {
+      "row": "16-mode-k10",
+      "seed": 3486784401,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/records/16-mode-k10/seed-3486784401/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/full/artifacts/16-mode-k10/seed-3486784401/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/full/records/16-mode-k10/seed-3486784401/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/16-mode-k10/seed-3486784401/ot.log"
+    }
+  ],
+  "counts": {
+    "existing": 78,
+    "completed": 42
+  },
+  "report": {
+    "status": "completed",
+    "directory": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/report",
+    "log": "mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/logs/report.log"
+  },
+  "finished_utc": "2026-11-28T03:05:40.312708+00:00"
+}

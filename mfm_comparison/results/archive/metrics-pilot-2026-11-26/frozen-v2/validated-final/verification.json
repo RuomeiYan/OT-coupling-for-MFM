@@ -1,0 +1,9 @@
+{
+  "relative_and_absolute_float_tolerance": 1e-13,
+  "exact_checkpoint_protocol_acceptance_and_integer_counts": true,
+  "recovered": [
+    "4-mode-k5000/seed-1/iid.json",
+    "4-mode-k5000/seed-1/original.json",
+    "4-mode-k5000/seed-1/ot.json"
+  ]
+}

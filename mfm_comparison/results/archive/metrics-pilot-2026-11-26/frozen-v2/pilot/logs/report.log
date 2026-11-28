@@ -1,0 +1,6 @@
+Rechecking the earlier unavailable ODE fields from the same saved four-mode checkpoints.
+4-mode-k5000 seed 1 original completed
+4-mode-k5000 seed 1 iid completed
+4-mode-k5000 seed 1 ot completed
+mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/ode-replay-check/inventory.json
+Validated comparison saved at mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/validated/report

@@ -1,0 +1,131 @@
+{
+  "case": "4-mode",
+  "condition": "4-mode-k10",
+  "method": "original",
+  "seed": 1,
+  "timing_scope": "common frozen kernel with burn-in",
+  "burn": 32,
+  "local_moves_per_global": 5,
+  "sampling_seconds_including_burn": 31.949558916967362,
+  "local_acceptance": 0.9710937673225999,
+  "metrics": {
+    "bulk_ess": 132.89513630543686,
+    "tail_ess": null,
+    "rhat": 1.1033898728288412,
+    "mode_switches": 192,
+    "mode_weight_tv": 0.1162109375,
+    "global_acceptance": 0.318359375,
+    "ess_per_sampling_second": 4.159529608869205
+  },
+  "diagnostics": {
+    "draws": 64,
+    "chains": 16,
+    "dimension": 2,
+    "coordinates": {
+      "undefined_counts": {
+        "ess_bulk": 0,
+        "ess_tail": 0,
+        "rhat": 0
+      },
+      "coordinates_with_constant_chains": 0,
+      "bulk_ess_min": 174.57019569689714,
+      "bulk_ess_median": 199.86490487905078,
+      "tail_ess_min": 740.2034927866367,
+      "tail_ess_median": 765.4884565043692,
+      "rhat_max": 1.0734684790053337
+    },
+    "mode": {
+      "target_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "estimated_weights": [
+        0.2265625,
+        0.2783203125,
+        0.337890625,
+        0.1572265625
+      ],
+      "weight_total_variation": 0.1162109375,
+      "map_mode_occupancy": [
+        0.2265625,
+        0.2783203125,
+        0.337890625,
+        0.1572265625
+      ],
+      "map_mode_switches_by_chain": [
+        11,
+        18,
+        10,
+        22,
+        10,
+        8,
+        19,
+        7,
+        16,
+        13,
+        15,
+        14,
+        12,
+        2,
+        4,
+        11
+      ],
+      "map_modes_visited_by_chain": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        3,
+        4
+      ]
+    },
+    "primary_observables": [
+      "component_responsibility_0",
+      "component_responsibility_1",
+      "component_responsibility_2",
+      "component_responsibility_3"
+    ],
+    "observables": {
+      "component_responsibility_0": {
+        "ess_bulk": 259.64660113102445,
+        "ess_tail": null,
+        "rhat": 1.0442448992821918,
+        "constant_chains": 0,
+        "status": "tail_indicator_constant"
+      },
+      "component_responsibility_1": {
+        "ess_bulk": 132.89513630543686,
+        "ess_tail": null,
+        "rhat": 1.1033898728288412,
+        "constant_chains": 0,
+        "status": "tail_indicator_constant"
+      },
+      "component_responsibility_2": {
+        "ess_bulk": 150.00463534903295,
+        "ess_tail": null,
+        "rhat": 1.0853817066723168,
+        "constant_chains": 0,
+        "status": "tail_indicator_constant"
+      },
+      "component_responsibility_3": {
+        "ess_bulk": 250.31642633598173,
+        "ess_tail": null,
+        "rhat": 1.047962405683967,
+        "constant_chains": 0,
+        "status": "tail_indicator_constant"
+      }
+    }
+  }
+}

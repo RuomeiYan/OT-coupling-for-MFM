@@ -1,0 +1,16 @@
+{
+  "case": "4-mode",
+  "condition": "4-mode-k10",
+  "seed": 1,
+  "method": "original",
+  "timing_scope": "author diagnostics, resampling and plots",
+  "metrics": {
+    "mean_log_density": -36.23183737840381,
+    "ksd_u": 9.912926985613444,
+    "ksd_v": 10.366852023987484,
+    "mmd": 0.24003315931169594,
+    "training_seconds": 2.712103843688965,
+    "wall_seconds": 11.948500292375684
+  },
+  "details": "../../../../../../mfm_reproduction/results/quick/4-mode-k10/seed-1.json"
+}

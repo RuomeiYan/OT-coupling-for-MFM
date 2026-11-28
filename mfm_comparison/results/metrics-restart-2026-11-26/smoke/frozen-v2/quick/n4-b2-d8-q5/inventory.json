@@ -1,0 +1,71 @@
+{
+  "protocol": {
+    "budget": {
+      "chains": 4,
+      "burn": 2,
+      "draws": 8,
+      "production_local_steps": 5
+    },
+    "exclusive_timing": true
+  },
+  "training_sources": {
+    "comparison_root": "mfm_comparison/results/metrics-restart-2026-11-26/smoke/quick",
+    "baseline_root": "mfm_comparison/results/metrics-restart-2026-11-26/smoke/baseline/quick",
+    "quick": true
+  },
+  "started_utc": "2026-11-27T02:49:15.708753+00:00",
+  "filters": {
+    "rows": [
+      "4-mode-k5000"
+    ],
+    "seeds": [
+      1
+    ],
+    "methods": [
+      "original",
+      "iid",
+      "ot"
+    ]
+  },
+  "jobs": [
+    {
+      "row": "4-mode-k5000",
+      "seed": 1,
+      "method": "original",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/smoke/frozen-v2/quick/n4-b2-d8-q5/records/4-mode-k5000/seed-1/original.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/smoke/baseline/quick/4-mode-k5000/seed-1.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/smoke/quick/records/4-mode-k5000/seed-1/original.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/smoke/frozen-v2/quick/n4-b2-d8-q5/logs/4-mode-k5000/seed-1/original.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 1,
+      "method": "iid",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/smoke/frozen-v2/quick/n4-b2-d8-q5/records/4-mode-k5000/seed-1/iid.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/smoke/quick/artifacts/4-mode-k5000/seed-1/iid/independent/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/smoke/quick/records/4-mode-k5000/seed-1/iid.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/smoke/frozen-v2/quick/n4-b2-d8-q5/logs/4-mode-k5000/seed-1/iid.log"
+    },
+    {
+      "row": "4-mode-k5000",
+      "seed": 1,
+      "method": "ot",
+      "status": "completed",
+      "output": "mfm_comparison/results/metrics-restart-2026-11-26/smoke/frozen-v2/quick/n4-b2-d8-q5/records/4-mode-k5000/seed-1/ot.json",
+      "checkpoint": "mfm_comparison/results/metrics-restart-2026-11-26/smoke/quick/artifacts/4-mode-k5000/seed-1/ot/ot/params.msgpack",
+      "training_record": "mfm_comparison/results/metrics-restart-2026-11-26/smoke/quick/records/4-mode-k5000/seed-1/ot.json",
+      "log": "mfm_comparison/results/metrics-restart-2026-11-26/smoke/frozen-v2/quick/n4-b2-d8-q5/logs/4-mode-k5000/seed-1/ot.log"
+    }
+  ],
+  "counts": {
+    "completed": 3
+  },
+  "report": {
+    "status": "completed",
+    "directory": "mfm_comparison/results/metrics-restart-2026-11-26/smoke/frozen-v2/quick/n4-b2-d8-q5/report",
+    "log": "mfm_comparison/results/metrics-restart-2026-11-26/smoke/frozen-v2/quick/n4-b2-d8-q5/logs/report.log"
+  },
+  "finished_utc": "2026-11-27T02:49:42.124116+00:00"
+}

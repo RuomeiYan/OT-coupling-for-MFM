@@ -1,0 +1,53 @@
+Completed earlier 16-mode-k5000 seed 1
+Summary mfm_reproduction/results/full/summary.json
+Running 4-mode-k10 seed 1 original. Log mfm_comparison/results/quick/logs/4-mode-k10/seed-1/original.log
+Running 4-mode-k10 seed 1 iid. Log mfm_comparison/results/quick/logs/4-mode-k10/seed-1/iid.log
+Running 4-mode-k10 seed 1 ot. Log mfm_comparison/results/quick/logs/4-mode-k10/seed-1/ot.log
+Running 4-mode-k5000 seed 1 original. Log mfm_comparison/results/full/logs/4-mode-k5000/seed-1/original.log
+Running 4-mode-k5000 seed 1 iid. Log mfm_comparison/results/full/logs/4-mode-k5000/seed-1/iid.log
+Running 4-mode-k5000 seed 1 ot. Log mfm_comparison/results/full/logs/4-mode-k5000/seed-1/ot.log
+Running 4-mode-k5000 seed 1 (mfm_reproduction/results/full/4-mode-k5000/seed-1.log)
+Kept mfm_reproduction/results/full/4-mode-k5000/seed-1.json
+Saved mfm_reproduction/results/full/4-mode-k5000/seed-1.msgpack
+Summary mfm_reproduction/results/full/summary.json
+results/frozen/4-mode-k5000/seed-1/original.json
+results/frozen/4-mode-k5000/seed-1/iid.json
+results/frozen/4-mode-k5000/seed-1/ot.json
+Running 4-mode-k10 seed 1 original. Log mfm_comparison/results/full/logs/4-mode-k10/seed-1/original.log
+Running 4-mode-k10 seed 1 iid. Log mfm_comparison/results/full/logs/4-mode-k10/seed-1/iid.log
+Running 4-mode-k10 seed 1 ot. Log mfm_comparison/results/full/logs/4-mode-k10/seed-1/ot.log
+Frozen pilot 4-mode-k10 seed 1 original. Log mfm_comparison/results/full/logs/4-mode-k10/seed-1/frozen-original.log
+Frozen pilot 4-mode-k10 seed 1 iid. Log mfm_comparison/results/full/logs/4-mode-k10/seed-1/frozen-iid.log
+Frozen pilot 4-mode-k10 seed 1 ot. Log mfm_comparison/results/full/logs/4-mode-k10/seed-1/frozen-ot.log
+Running 16-mode-k5000 seed 1 original. Log mfm_comparison/results/full/logs/16-mode-k5000/seed-1/original.log
+Running 16-mode-k5000 seed 1 iid. Log mfm_comparison/results/full/logs/16-mode-k5000/seed-1/iid.log
+Running 16-mode-k5000 seed 1 ot. Log mfm_comparison/results/full/logs/16-mode-k5000/seed-1/ot.log
+Frozen pilot 16-mode-k5000 seed 1 original. Log mfm_comparison/results/full/logs/16-mode-k5000/seed-1/frozen-original.log
+Frozen pilot 16-mode-k5000 seed 1 iid. Log mfm_comparison/results/full/logs/16-mode-k5000/seed-1/frozen-iid.log
+Frozen pilot 16-mode-k5000 seed 1 ot. Log mfm_comparison/results/full/logs/16-mode-k5000/seed-1/frozen-ot.log
+Running 16-mode-k10 seed 1 original. Log mfm_comparison/results/full/logs/16-mode-k10/seed-1/original.log
+Running 16-mode-k10 seed 1 iid. Log mfm_comparison/results/full/logs/16-mode-k10/seed-1/iid.log
+Running 16-mode-k10 seed 1 ot. Log mfm_comparison/results/full/logs/16-mode-k10/seed-1/ot.log
+Running the matched four-mode checkpoint integration test between serial study jobs.
+4-mode-k5000 seed 1 original completed
+4-mode-k5000 seed 1 iid completed
+4-mode-k5000 seed 1 ot completed
+mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/integration-seed-1/inventory.json
+Matched checkpoint smoke test passed. Evaluating all available saved study checkpoints next.
+4-mode-k5000 seed 1 original completed
+4-mode-k5000 seed 1 iid completed
+4-mode-k5000 seed 1 ot completed
+4-mode-k10 seed 1 original completed
+4-mode-k10 seed 1 iid completed
+4-mode-k10 seed 1 ot completed
+16-mode-k5000 seed 1 original completed
+16-mode-k5000 seed 1 iid completed
+16-mode-k5000 seed 1 ot completed
+16-mode-k10 seed 1 original missing
+16-mode-k10 seed 1 iid completed
+16-mode-k10 seed 1 ot completed
+mfm_comparison/results/archive/metrics-pilot-2026-11-26/frozen-v2/pilot/inventory.json
+Frozen pilot 16-mode-k10 seed 1 original. Log mfm_comparison/results/full/logs/16-mode-k10/seed-1/frozen-original.log
+Frozen pilot 16-mode-k10 seed 1 iid. Log mfm_comparison/results/full/logs/16-mode-k10/seed-1/frozen-iid.log
+Frozen pilot 16-mode-k10 seed 1 ot. Log mfm_comparison/results/full/logs/16-mode-k10/seed-1/frozen-ot.log
+[2026-11-26T19:48:36-07:00 America/Vancouver] Completed row/seed. Handing off queue for restart with extended metrics.
