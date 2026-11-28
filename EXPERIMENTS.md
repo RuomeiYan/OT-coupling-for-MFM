@@ -46,7 +46,7 @@ Fresh direct-flow records, checkpoints, logs, and reports are written under `$RU
 The paired reports can be regenerated independently of training and checkpoint evaluation. `compare.py` recursively reads per-seed JSON records and writes `comparison.json` and `comparison.md`. Use a separate report directory to preserve the archived reports.
 
 ```sh
-ARCHIVE="$PWD/mfm_comparison/results/metrics-restart-2026-11-26"
+ARCHIVE="$PWD/mfm_comparison/results"
 "$PYTHON" mfm_comparison/compare.py "$ARCHIVE/full/records" \
   --out "$PWD/local-runs/archived-direct-flow-report"
 "$PYTHON" mfm_comparison/compare.py "$ARCHIVE/frozen-v2/full/n16-b64-d256-q5/records" \
@@ -66,7 +66,7 @@ JAX_PLATFORMS=cpu "$PYTHON" -u mfm_comparison/evaluate_saved.py \
 
 ## Published results and provenance
 
-- The `metrics-restart-2026-11-26` run contains all 120 direct-flow records and all 120 frozen evaluations. It includes the [training settings](mfm_comparison/results/metrics-restart-2026-11-26/full/settings.json), [direct-flow comparison](mfm_comparison/results/metrics-restart-2026-11-26/full/report/comparison.md), [combined comparison](mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/report/comparison.md), and [frozen inventory](mfm_comparison/results/metrics-restart-2026-11-26/frozen-v2/full/n16-b64-d256-q5/inventory.json). The main run also contains 120 parameter checkpoints and 80 saved IID and OT draw arrays from direct-flow evaluation. The frozen-chain trajectories were summarized during evaluation.
+- The completed study is under [`mfm_comparison/results/`](mfm_comparison/results). It includes all 120 direct-flow records and frozen evaluations, the [training settings](mfm_comparison/results/full/settings.json), [direct-flow comparison](mfm_comparison/results/full/report/comparison.md), [combined comparison](mfm_comparison/results/frozen-v2/full/n16-b64-d256-q5/report/comparison.md), and [frozen inventory](mfm_comparison/results/frozen-v2/full/n16-b64-d256-q5/inventory.json). It also contains 120 parameter checkpoints and 80 saved IID and OT draw arrays from direct-flow evaluation. The frozen-chain trajectories were summarized during evaluation.
 - Published metadata normalizes machine-specific paths and host identifiers. Canonical `details` paths are relative to each training record. Runtime lock and PID files are omitted from the archive. Use the relative archive structure and the explicit roots in the commands above when working with the exported files.
 
 See the [comparison documentation](mfm_comparison/README.md) for metric definitions and timing rules, and the [baseline documentation](mfm_reproduction/README.md) for the paper reproduction settings.

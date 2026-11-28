@@ -33,7 +33,8 @@ def training_roots(comparison_root, baseline_root, quick):
     if baseline_root is None:
         if quick or comparison != FULL_RESULTS.resolve():
             raise ValueError("Supply --baseline-root explicitly for a custom or quick comparison root.")
-        baseline_root = BASELINE_RESULTS
+        local_baseline = comparison.parent / "baseline" / comparison.name
+        baseline_root = local_baseline if local_baseline.is_dir() else BASELINE_RESULTS
     baseline = Path(baseline_root).resolve()
     archived = not quick and comparison == FULL_RESULTS.resolve() and baseline == BASELINE_RESULTS.resolve()
     return comparison, baseline, archived
@@ -180,6 +181,12 @@ def run_batch(out, args, rows, seeds, budget, *, comparison_root=FULL_RESULTS, b
     if inventory_path.is_file():
         prior = read_object(inventory_path)
         prior_sources = prior.get("training_sources", sources if archived else None)
+        if isinstance(prior_sources, dict):
+            # The published inventory stores these paths relative to the checkout.
+            for name in ("comparison_root", "baseline_root"):
+                value = prior_sources.get(name)
+                if isinstance(value, str) and value:
+                    prior_sources[name] = str((HERE.parent / value).resolve())
         if prior.get("protocol") != protocol or prior_sources != sources:
             raise ValueError("Evaluation settings or training roots differ from the existing inventory. Use a different --out directory.")
     elif any((out / "records").rglob("*.json")):

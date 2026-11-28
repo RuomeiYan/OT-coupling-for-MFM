@@ -110,7 +110,10 @@ def run_logged(command, log, cwd):
 
 
 def baseline_output(root):
-    return BASELINE / "results" if root.parent == DEFAULT_RESULTS else root.parent / "baseline"
+    local_baseline = root.parent / "baseline"
+    if root.parent == DEFAULT_RESULTS and not (local_baseline / root.name).is_dir():
+        return BASELINE / "results"
+    return local_baseline
 
 
 def baseline_metrics(row_name, seed, mode, log, output, *, save_params):
