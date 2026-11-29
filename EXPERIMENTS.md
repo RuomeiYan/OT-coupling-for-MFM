@@ -70,3 +70,7 @@ JAX_PLATFORMS=cpu "$PYTHON" -u mfm_comparison/evaluate_saved.py \
 - Published metadata normalizes machine-specific paths and host identifiers. Canonical `details` paths are relative to each training record. Runtime lock and PID files are omitted from the archive. Use the relative archive structure and the explicit roots in the commands above when working with the exported files.
 
 See the [comparison documentation](mfm_comparison/README.md) for metric definitions and timing rules, and the [baseline documentation](mfm_reproduction/README.md) for the paper reproduction settings.
+
+## Short sampling-budget ablation
+
+The [Short study](mfm_comparison/sampling_budget_ablation/README.md) reuses the 120 published checkpoints and evaluates 16 chains with 256 burn-in and 1,024 retained cycles per chain. Its records, persisted trajectories, and [paired report](mfm_comparison/sampling_budget_ablation/report/short/comparison.md) are stored with the study.

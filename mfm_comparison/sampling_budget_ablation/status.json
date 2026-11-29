@@ -1,0 +1,17 @@
+{
+  "state": "completed",
+  "updated_at": "2026-11-28T10:38:12-07:00",
+  "total_checkpoints": 120,
+  "requested_budgets": [
+    "short"
+  ],
+  "completed_checkpoints": 120,
+  "completed_by_budget": {
+    "current": 0,
+    "short": 120,
+    "medium": 0,
+    "long": 0
+  },
+  "active": null,
+  "error": null
+}
