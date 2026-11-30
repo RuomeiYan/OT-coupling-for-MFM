@@ -127,7 +127,9 @@ We evaluate the frozen flows at $\beta=1$ with 16 chains and matched initial sta
 
 Coordinate and mode ESS are the minimum rank-normalized bulk ESS~\cite{vehtari} across coordinates and component responsibilities, respectively. Sampling-only ESS per second uses retained sampling time. End-to-end ESS per second adds training (including assignment), frozen setup, compilation and warm-up, and burn-in to the denominator. We use exclusive single-worker CPU timings and report mean differences with pointwise 95\% paired $t$ intervals across seeds.
 
-For corrected-sample accuracy, we use 256 burn-in and 1,024 retained cycles per chain, evaluating squared MMD~\cite{gretton} and inverse multiquadric (IMQ) KSD~\cite{liu} on 4,096 evenly spaced states. MMD compares samples with exact target draws, and KSD uses the target score. Separately, we assess the learned flow on 12,800 direct-flow draws. Squared MMD uses a radial basis function (RBF) kernel with bandwidth one for direct-flow draws and a target-calibrated bandwidth for corrected states.
+For corrected-sample accuracy, we use 256 burn-in and 1,024 retained cycles per chain, evaluating squared MMD~\cite{gretton} and inverse multiquadric (IMQ) KSD~\cite{liu} on 4,096 evenly spaced states. MMD compares samples with exact target draws, and KSD uses the target score. At the end of each \textsc{IID} and \textsc{OT} training run, we generate 12,800 direct-flow samples by passing standard Gaussian draws through the trained flow.
+
+For squared MMD, the bandwidth of the Gaussian radial basis function (RBF) kernel sets the distance scale for comparing samples. We set it to one for direct-flow samples and use distances between exact target draws to choose it for MH-corrected samples.
 
 \subsection{Results}
 
