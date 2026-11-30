@@ -119,21 +119,23 @@ For production sampling we freeze $T$ at $\beta=1$. Under exact flow inversion a
 \section{Experiments}
 
 \subsection{Experimental Design}
-\paragraph{Targets, arms, and training.}
-We use two 2D Gaussian mixtures adapted from the released MFM codebase~\cite{cabezas}: a \emph{four-mode} target with equal weights, unit covariances, and centers $(\pm 8, \pm 8)$, and a \emph{sixteen-mode} target with centers drawn uniformly from $[-12.8, 12.8]^2$, heterogeneous log-normal diagonal covariances, and $\mathrm{Dirichlet}(4\mathbf{1}_{16})$ weights, fixed across seeds. Exact draws are used only for evaluation. Across ten matched seeds per configuration (120 checkpoints), we compare \textsc{Original} (released MFM), \textsc{IID} (controlled independent pairing~\eqref{eq:iid}), and \textsc{OT} (identical to \textsc{IID} except for~\eqref{eq:assignment}--\eqref{eq:ot}). \textsc{OT} vs.\ \textsc{IID} isolates coupling because \textsc{Original} uses the released initialization, tempering, and constant-noise interpolation. Both controlled arms use $N=128$ particles, $K=5000$ AdamW updates, a two-layer score-informed MLP (width 128), MALA step $h=0.2$, $\sigma_{\min}=10^{-4}$, $p_0 = \mathcal{N}(0, I_2)$, annealing ESS threshold $0.95$, and annealing base $\pi_0 = \mathcal{N}(0, 16^2 I_2)$ (four modes) or $\mathcal{N}(0, I_2)$ (sixteen modes).
+\paragraph{Targets and comparisons.}
+We use two fixed two-dimensional Gaussian mixtures adapted from the released MFM codebase~\cite{cabezas}, with four and sixteen components. For each target and training schedule, we compare the methods over ten matched seeds. The primary comparison is \textsc{OT} versus \textsc{IID}, which share the training protocol and differ only in endpoint pairing. The released MFM implementation (\textsc{Original}) serves as a secondary benchmark with its own initialization, tempering, and interpolation. We include global proposals during training at $k_Q=10$ and train with local moves alone at $k_Q=5000$. Both schedules use global proposals in frozen sampling.
 
-\paragraph{Feedback isolation, frozen evaluation, and metrics.}
-We compare $k_Q = 5000$ (zero training global moves, removing flow feedback) against $k_Q = 10$ (454 global-update rounds, one proposal per particle per round). Frozen checkpoints ($\beta=1$) are evaluated with matched initial states and keys: 16 chains, 64 burn-in, and 256 retained cycles (5 MALA steps + 1 global proposal per cycle), integrated in float64 with JAX's Dormand--Prince solver~\cite{dormand} ($\mathrm{rtol}=\mathrm{atol}=10^{-5}$, exact divergence). A second evaluation uses 256 burn-in and 1024 retained cycles. Direct-flow quality uses unbiased unit-bandwidth RBF squared MMD~\cite{gretton} and inverse multiquadric (IMQ) KSD U/V~\cite{liu} on 12,800 draws; the 1024-cycle study computes off-diagonal median-bandwidth RBF squared MMD and IMQ KSD on 4096 evenly spaced states (descriptive for correlated draws). We measure mixing with rank-normalized split-$\widehat{R}$ and bulk/tail ESS~\cite{vehtari}. We use the minimum bulk ESS across coordinates ($E_x$) or across posterior component responsibilities $r_j(x)=w_j f_j(x)/\pi(x)$ ($E_m$). We also report weight TV error $\frac{1}{2}\sum_j |\overline{r}_j - w_j|$, global acceptance, and mode switching. Solver work counts adaptive step attempts (including rejected steps) via verified untimed replay. End-to-end efficiency is
-\begin{equation*}
-  \mathrm{ESS/s}_{\mathrm{total}} = \frac{E_x}{T_{\mathrm{train}} + T_{\mathrm{frozen\,setup}} + T_{\mathrm{warmup}} + T_{\mathrm{burn}} + T_{\mathrm{retain}}},
-\end{equation*}
-where $T_{\mathrm{train}}$ includes OT assignment and setup/warm-up include compilation (excluding initial training setup, diagnostics, serialization, and replay). Mode ESS/s replaces $E_x$ by $E_m$; sampling-only ESS/s divides by $T_{\mathrm{retain}}$. Timings use exclusive single-worker CPU runs; we report ten-seed means and unadjusted pointwise 95\% paired $t$ intervals.
+\paragraph{Evaluation.}
+We evaluate the frozen flows at $\beta=1$ with 16 chains and matched initial states and random keys. Each chain makes five MALA moves and one global proposal per cycle. The efficiency study uses 64 burn-in and 256 retained cycles per chain. We use the same float64 Dormand--Prince solver~\cite{dormand} and tolerances ($\mathrm{rtol}=\mathrm{atol}=10^{-5}$) across arms. Verified untimed replay counts attempted steps, including rejected steps, in the forward and inverse position/log-Jacobian solves. Counts cover burn-in and retained sampling. The sampling-time comparison covers only retained cycles.
+
+Coordinate and mode ESS are the minimum rank-normalized bulk ESS~\cite{vehtari} across coordinates and component responsibilities, respectively. Sampling-only ESS per second uses retained sampling time. End-to-end ESS per second adds training (including assignment), frozen setup, compilation and warm-up, and burn-in to the denominator. We use exclusive single-worker CPU timings and report mean differences with pointwise 95\% paired $t$ intervals across seeds.
+
+For corrected-sample accuracy, we use 256 burn-in and 1,024 retained cycles per chain, evaluating squared MMD~\cite{gretton} and inverse multiquadric (IMQ) KSD~\cite{liu} on 4,096 evenly spaced states. MMD compares samples with exact target draws, and KSD uses the target score. At the end of each \textsc{IID} and \textsc{OT} training run, we generate 12,800 direct-flow samples by passing standard Gaussian draws through the trained flow.
+
+For squared MMD, the bandwidth of the Gaussian radial basis function (RBF) kernel sets the distance scale for comparing samples. We set it to one for direct-flow samples and use distances between exact target draws to choose it for MH-corrected samples.
 
 \subsection{Results}
 
 \begin{table}[!t]
 \centering
-\caption{Frozen evaluation at 256 retained cycles. Each entry gives the OT and IID means (in that order), followed by the pointwise 95\% paired $t$ interval for OT minus IID across ten seeds. Each interval uses the units of its row.}
+\caption{Efficiency results at 256 retained cycles and KSD U from the separate direct-flow draws. Each entry gives the OT and IID means (in that order), followed by the pointwise 95\% paired $t$ interval for OT minus IID across ten seeds. Intervals use the units of their rows.}
 \label{tab:summary}
 \small
 \setlength{\tabcolsep}{3pt}
@@ -157,14 +159,22 @@ Direct KSD U ($10^{-3}$) & 10.87 / 6.14 & 12.00 / 6.16 & 10.89 / 6.62 & 5.12 / 4
 \end{tabular*}
 \end{table}
 
-\paragraph{ODE work and runtime.}
-Minibatch OT cuts mean adaptive ODE step attempts per solve in all four configurations by 17.6--27.1\% vs.\ \textsc{IID} (Table~\ref{tab:summary}, Figure~\ref{fig:efficiency}) and 16.9--28.8\% vs.\ \textsc{Original}, with all CIs excluding zero. Exact assignment adds 10.1--11.9\,s over 5000 updates, raising training time by 67.9--84.8\% under local-only training ($k_Q=5000$). With online training ($k_Q=10$), training time fell by 18.6--18.7\%, including assignment. Cheaper global solves are a plausible explanation given the frozen replay counts. We did not log training-time ODE work. Frozen retained sampling is faster on average in all four settings, with CIs excluding zero in three of four and crossing zero in four-mode $k_Q=5000$ (CI $[-12.15, +0.68]$\,s).
+\paragraph{Solver work and sampling time.}
+Relative to \textsc{IID}, minibatch OT reduced mean attempted ODE steps per solve by 17.6--27.1\% across the four settings. Every paired interval excluded zero (Table~\ref{tab:summary}, Figure~\ref{fig:efficiency}). Retained sampling was faster on average in all four settings. For example, mean retained sampling time fell from 70.7 to 54.6 seconds on the four-mode target with $k_Q=10$. The time difference was inconclusive in the four-mode local-only setting. The other three paired intervals excluded zero. Solver work also fell in all four settings relative to \textsc{Original}. Figure~\ref{fig:learned-paths} illustrates the forward flow from matched starts for one four-mode fit.
 
-\paragraph{End-to-end versus sampling-only efficiency.}
-In online four-mode training ($k_Q=10$), OT improves coordinate ESS/total\,s by +29.0\% and mode ESS/total\,s from 0.876 to 1.090 (+24.5\%; CI $[0.147, 0.282]$), alongside small gains in global acceptance (0.315 to 0.326) and mode switching (0.196 to 0.203). On online sixteen modes, coordinate ESS/total\,s rises from 0.514 to 0.575 (+11.9\%), while the paired interval for the change in mode ESS/total\,s includes zero (0.433 to 0.487; CI $[-0.007, 0.116]$). Under local-only training ($k_Q=5000$), total ESS/s CIs cross zero on both targets even though four-mode \emph{sampling-only} coordinate ESS/s (+15.2\%; CI $[0.46, 2.66]$) and mode ESS/s (+17.8\%; CI $[0.70, 2.19]$) improve. The net gain after training costs is inconclusive at 256 cycles. Raw $E_x$ does not clearly improve in any setting at 256 cycles, confirming a primarily computational gain. Against \textsc{Original}, sampling-only ESS/s improves clearly on both four-mode settings (+28.7\% to +40.3\%) but is inconclusive on sixteen modes (total ESS/s is excluded due to differing training timer scopes).
+\paragraph{Efficiency after training costs.}
+Relative to \textsc{IID}, OT raised coordinate ESS per total second by 29.0\% on the four-mode target and 11.9\% on the sixteen-mode target when training included global proposals (Figure~\ref{fig:efficiency}). The four-mode local-only setting illustrates the effect of accounting for training. Sampling-only coordinate ESS per second rose by 15.2\%, with a paired interval excluding zero. OT took longer to train in both local-only settings, and the intervals for end-to-end efficiency included zero on both targets. At 256 cycles, the intervals for coordinate ESS itself included zero in all four settings. This pattern is consistent with a primarily computational gain.
 
-\paragraph{Standalone flow accuracy versus MH-corrected chains.}
-Direct-flow IMQ KSD U is higher for OT (Figure~\ref{fig:accuracy}) across all four configurations (+26.6\% to +94.7\% vs.\ \textsc{IID}, Table~\ref{tab:summary}, and likewise vs.\ \textsc{Original}), while direct-flow MMD worsens on online four modes ($1.91\times 10^{-3}$ to $2.59\times 10^{-3}$, CI $[0.35, 1.00]\times 10^{-3}$), improves slightly on local-only sixteen modes ($1.81\times 10^{-2}$ to $1.74\times 10^{-2}$, CI $[-1.11, -0.20]\times 10^{-3}$), and is inconclusive otherwise. At 1024 frozen cycles, the OT--IID intervals for frozen squared MMD and weight TV included zero in all four configurations. Frozen KSD U favored OT on local-only sixteen modes (CI $[-2.87,-0.26]\times10^{-4}$). In each arm and configuration, the mean across seeds of the maximum coordinate split-$\widehat R$ was below 1.01. Individual runs reached or exceeded 1.01 in 5/40 OT, 6/40 IID, and 2/40 Original evaluations. For mixing, online four-mode $E_m$ rises from 2400 to 2530 (CI $[23, 238]$), while online sixteen-mode $E_x$ drops from 2212 to 2111 (CI $[-178, -23]$) with lower mode-tail ESS (2421 to 2135; CI $[-502, -70]$). The 1024-cycle study lacks exclusive timing for ESS/s and a matching 256-cycle discrepancy baseline for assessing change with budget.
+\paragraph{Accuracy before and after MH correction.}
+The learned flow helps construct global proposals, and the MH test determines whether the chain moves to the proposed state or retains the current state. We therefore assess the direct-flow samples and the retained states separately. Figure~\ref{fig:sample-distributions} illustrates both sets of samples for a matched seed. Relative to \textsc{IID}, OT increased direct-flow KSD U in every setting, and direct-flow squared MMD showed mixed results (Table~\ref{tab:summary}, Figure~\ref{fig:accuracy}). After MH correction, the paired intervals for squared MMD and mixture-weight error in total variation included zero in all four settings. Corrected KSD U favored OT in the sixteen-mode local-only setting, with intervals including zero in the other three. The intervals still leave room for differences in corrected-sample accuracy.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{sample_distributions_corrected.pdf}
+  \caption{Target draws, direct-flow samples, and MH-corrected states for the four- and sixteen-mode mixtures at $k_Q=10$ and seed~0. Each panel shows 4,096 points. Within each row, coordinate limits and target density contours are shared. The contours enclose approximately 50\%, 80\%, and 95\% of target probability mass.}
+  \label{fig:sample-distributions}
+\end{figure}
+\newpage
 
 \section{Discussion, Limitations, and Future Work}
 On these two mixtures, minibatch OT reduced frozen ODE work in every setting. Both online runs gained coordinate ESS per total second despite higher direct-flow KSD and mixed per-iteration ESS. At the measured budget the local-only gains remained uncertain.
@@ -181,13 +191,18 @@ AI assistants helped edit the prose, refine the structure, format plotting scrip
 \clearpage
 \begin{figure}[p]
   \centering
-  \includegraphics[width=\textwidth]{efficiency.pdf}
-  \caption{Frozen evaluation (256 retained cycles per chain, 10 matched seeds). Paired \textsc{OT} $-$ \textsc{IID} mean differences and 95\% paired $t$ intervals scaled by the corresponding \textsc{IID} mean (descriptive scaling, not a ratio CI). Negative values favor \textsc{OT} for ODE work; positive values favor \textsc{OT} for ESS per total second.}
+  \small
+  \setlength{\abovecaptionskip}{5pt}
+  \includegraphics[width=0.96\textwidth]{efficiency.pdf}
+  \caption{Paired OT minus IID differences after 256 retained cycles per chain. Means and pointwise 95\% paired $t$ intervals across ten seeds are scaled by the IID mean. Lower ODE work and higher ESS per total second favor OT.}
   \label{fig:efficiency}
-  \vspace{1.4em}
-  \includegraphics[width=\textwidth]{accuracy.pdf}
-  \caption{Standalone direct-flow accuracy (unit-bandwidth RBF MMD and IMQ KSD U on 12,800 draws) versus MH-corrected frozen squared MMD (1024 cycles, median-bandwidth RBF on 4096 states). Points show paired \textsc{OT} $-$ \textsc{IID} mean differences and 95\% paired $t$ intervals; negative values favor \textsc{OT}. Intervals crossing zero do not establish equivalence.}
+
+  \includegraphics[width=0.96\textwidth]{accuracy.pdf}
+  \caption{Paired OT minus IID differences with 95\% paired $t$ intervals. Direct-flow MMD and KSD U use 12,800 draws. Corrected MMD uses 4,096 states from the 1,024-cycle runs. Negative values favor OT.}
   \label{fig:accuracy}
+  \includegraphics[width=0.76\textwidth,trim=0 142bp 0 0,clip]{trajectories.pdf}
+  \caption{Position-only forward trajectories for 24 matched starts from the four-mode $k_Q=10$ checkpoints at seed~0. Color denotes flow time.}
+  \label{fig:learned-paths}
 \end{figure}
 
 \clearpage
