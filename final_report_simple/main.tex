@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,hyperref,microtype,caption}
+\usepackage{lmodern,needspace}
+\usepackage{float}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\definecolor{teal}{HTML}{087F79}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\newcommand{\reportfigure}[2][.99\linewidth]{\includegraphics[width=#1]{figures/#2.pdf}}
+\title{The Effect of Optimal Transport Pairing on\\ Post-Training Sampling Efficiency in MFM}
+\author{Mohan Li and Ruomei Yan \\ STAT 535 Course Project}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Markovian Flow Matching (MFM) uses a learned flow to help Markov chains explore complex distributions. Even after training, generating proposals with this flow requires solving ordinary differential equations (ODEs). We investigate a simple change to training: replacing independent endpoint pairing with optimal transport (OT) pairing. On two Gaussian mixture targets and two training settings, OT reduces the number of function evaluations by 17--27\%. Average sampling time decreases by 8--23\%, with clear reductions in three of four settings. Direct-flow accuracy does not consistently improve, but longer frozen-chain experiments show no systematic deterioration in sample accuracy after Metropolis--Hastings correction. OT can therefore reduce the cost of using a trained flow without an observed systematic loss of final sample accuracy in these tests.
+\end{abstract}
+\section{Introduction}
+A common problem in Markov chain Monte Carlo (MCMC) is sampling from a distribution with several separated modes. A chain that only makes small local moves can spend a long time in one mode before reaching another. Markovian Flow Matching (MFM) \cite{mfm} addresses this problem by learning a transformation, or flow, that helps the chain make larger moves between modes.
+
+Although the flow is trained using a regression loss, using it to generate proposals still requires numerical integration. Every global proposal involves solving an ODE backward and forward. If we want many samples from a trained model, these repeated solves can become expensive.
+
+\textbf{Research question:} Does optimal transport pairing reduce the numerical integration cost of MFM during post-training sampling?
+
+Our idea is to change how training samples are paired, while leaving the rest of the method unchanged. Instead of matching reference points and target-side particles independently, we match them to minimize their total squared distance. We expect this may produce a flow that is easier for a numerical solver to integrate. We test this idea by measuring solver work and sampling time. We also check whether the change affects sample accuracy before and after MH correction.
+
+This project is a controlled comparison on two synthetic targets, not a proposal for a universally better sampler. We focus on the cost of using an already trained flow, rather than the total cost of training and sampling.
+\section{From MFM to OT-MFM}
+\subsection{How does MFM work?}
+MFM combines two types of updates: local MCMC moves, which explore nearby points, and global moves, which use a learned flow to explore more distant regions. The flow maps a simple reference distribution, here a standard Gaussian, toward the target distribution. A neural network $v_\theta$ describes how a point moves over time:
+\begin{equation}
+ \frac{dx_t}{dt}=v_\theta(t,x_t),\qquad t\in[0,1].
+\end{equation}
+Starting at a reference point $x_0$, solving this equation gives a point $x_1$ in the learned distribution.
+
+To make a global proposal, MFM first maps the current chain state backward to reference space. It makes a random-walk move there and maps the proposed point forward to target space. Finally, a Metropolis--Hastings (MH) test decides whether to accept the proposal. Figure~\ref{fig:workflow} summarizes these steps. Both ODE solves also track density changes needed by the acceptance test.
+\begin{figure}[H]
+\centering
+\reportfigure{workflow}
+\caption{A global MFM proposal. The inverse ODE takes the current state $x$ to $z$ in reference space. A Gaussian random walk proposes $z'$, which the forward ODE maps to $y$. The Metropolis--Hastings decision uses the log-Jacobians from both solves. The contours and point clouds illustrate the reference and target spaces.}\label{fig:workflow}
+\end{figure}
+The MH correction is important: an approximate flow can still be useful for MCMC. With exact invertible transformations and the correct acceptance ratio, the fixed sampler preserves the target distribution. This does not guarantee that a short chain has converged or that numerical integration introduces no error.
+\subsection{What does OT change?}
+Flow matching \cite{lipman} learns a velocity field by constructing paths between training endpoints and predicting their velocities. Its regression objective can be written as
+\begin{equation}
+ \mathcal L(\theta)=\mathbb E\left[\|v_\theta(t,X_t)-\dot X_t\|^2\right],
+\end{equation}
+where $X_t$ is a prescribed training path. MFM obtains target-side endpoints from its evolving chains rather than from an independent sample of the true target.
+
+Consider a batch of reference points $a_1,\ldots,a_B$ and target-side points $b_1,\ldots,b_B$. IID-MFM pairs these points independently. OT-MFM instead chooses the permutation
+\begin{equation}
+ \sigma^*=\arg\min_{\sigma\in S_B}\sum_{i=1}^{B}\|a_i-b_{\sigma(i)}\|^2.
+\end{equation}
+Here $S_B$ is the set of all permutations of the batch. Both methods use the same points within a given batch; only their pairing changes. Figure~\ref{fig:coupling} illustrates the difference.
+
+Minimizing pairing distances may reduce unnecessary movement in the learned flow. However, the training paths are not the same as the trajectories of the trained network, so we cannot assume that OT necessarily produces straighter trajectories. This is a hypothesis to investigate. Minibatch OT pairing \cite{tong} is also distinct from choosing an OT conditional interpolation path, as in the original MFM paper. Both of our methods use the same interpolation and tempering settings.
+\begin{figure}[H]
+\centering
+\reportfigure{coupling}
+\caption{Independent and optimal transport pairing of the same 12 illustrative endpoint pairs. The line segments connect assigned reference and target-side points. The sum of squared assignment distances is shown for each method.}\label{fig:coupling}
+\end{figure}
+\section{Experimental setup}
+\subsection{What do we compare?}
+We use two two-dimensional Gaussian mixture targets from the MFM benchmark family \cite{mfm}: one with four modes and one with sixteen. These targets are useful because we can visualize the learned distributions and sample directly from the true target for comparison. The original four-mode benchmark has four equally weighted unit-covariance Gaussians centered at $(\pm8,\pm8)$.
+
+For each target, we compare IID-MFM and OT-MFM under the two training schedules labeled 10 and 5000 in the experiment records. These labels correspond to $k_Q=10$ and $k_Q=5000$, respectively. Both methods share the same network and training settings apart from pairing. Because training is adaptive, the chains can evolve differently after the pairing changes. The released original MFM script uses other settings as well, so we do not use it as the main control.
+
+Each setting has ten matched random seeds. After training, we freeze the network and use two sampling budgets. The efficiency experiment uses 16 chains, 64 burn-in cycles and 256 retained cycles, with five local moves per global proposal (4096 retained states per run). Initial states and random keys are matched within each seed pair. The longer accuracy experiment uses 256 burn-in and 1024 retained cycles per chain, with ten matched seeds in each setting. We report timing and the number of function evaluations (NFE) only from the efficiency experiment.
+\subsection{How do we measure performance?}
+We focus on three questions. First, how much work does the ODE solver perform? NFE counts how many times the solver evaluates the ODE right-hand side. Second, how long does sampling take? We measure the time spent on retained sampling after burn-in, excluding training and compilation. Third, how accurate are the direct-flow and MH-corrected samples? We use maximum mean discrepancy (MMD), which compares generated samples with samples from the true target \cite{gretton}. A lower MMD indicates a better match under the chosen kernel.
+
+We also report effective sample size per second (ESS/s), which accounts for correlations between MCMC samples. A larger ESS/s means more effective samples for a given sampling time. Additional diagnostics are described in the appendix.
+
+For each setting we compare the two methods seed by seed, reporting the mean difference and a paired 95\% confidence interval. An interval excluding zero indicates a clear directional difference in this individual comparison. All timing comparisons use compatible, exclusive runs. The ODE counts include burn-in as well as retained sampling, while the reported sampling time covers only retained cycles.
+\section{Results}
+\subsection{Does OT reduce ODE cost?}
+Yes. OT requires fewer function evaluations in all four settings (Figure~\ref{fig:nfe}). The reduction ranges from 17\% to 27\%, and all four paired confidence intervals exclude zero. For example, in the four-mode 10 setting, the mean NFE decreases from 214.33 to 156.74. The mean difference is $-57.60$, with a 95\% interval of $[-61.49,-53.70]$.
+
+The number of attempted solver steps also decreases. This is expected because each attempted step requires several function evaluations. Together, these measurements show that OT reduces solver work at the same numerical tolerances. They do not by themselves explain why the solver needs fewer steps.
+\begin{figure}[H]
+\centering
+\reportfigure{nfe_effects}
+\caption{Paired solver work across ten seeds per setting. Each connector joins the IID and OT means for one seed. Gray dots give individual differences (OT minus IID), with diamonds and bars for paired means and individual 95\% $t$ intervals. The upper scales show the equivalent attempted step counts.}\label{fig:nfe}
+\end{figure}
+Figure~\ref{fig:distribution} shows how mean solver effort varies across training seeds. Each seed mean includes the forward and inverse solves from burn-in and retained sampling. The archive contains seed summaries, so the figure describes variation across seed means.
+\begin{figure}[H]
+\centering
+\reportfigure{nfe_distribution}
+\caption{Empirical cumulative distributions of mean NFE per solve across ten matched seeds per method in each setting. Markers and rugs locate the archived seed means. Each jump adds one or more seeds to the cumulative share.}\label{fig:distribution}
+\end{figure}
+\subsection{Does lower ODE cost make sampling faster?}
+Average sampling time decreases in all four settings (Figure~\ref{fig:runtime}). The reduction is clearest in the four-mode 10 setting, where the time drops from 70.71 to 54.61 seconds. Three settings have confidence intervals excluding zero. The four-mode 5000 setting has a smaller, uncertain improvement of 7.8\%.
+
+The runtime improvement is not always as large as the NFE reduction because sampling also involves local moves and other operations. Nevertheless, the results show that fewer solver evaluations generally translate into less time spent sampling.
+
+ESS/s increases on average by 9--35\%, with clear improvements in the two four-mode settings. In the efficiency experiment, ESS itself has no clear improvement in any setting. This suggests that the benefit is mainly computational: the sampler can run more cheaply, rather than necessarily mixing better.
+\begin{figure}[H]
+\centering
+\reportfigure{sampling_effects}
+\caption{Paired retained sampling time and effective samples per second. Each connector joins the observations for one seed. Gray dots show individual differences (OT minus IID). Diamonds and bars give paired means and individual 95\% $t$ intervals from ten seeds per setting.}\label{fig:runtime}
+\end{figure}
+\begin{table}[H]
+\centering
+\caption{Relative change of OT versus IID. Bold values have an individual paired 95\% interval excluding zero. A decrease is desirable for cost and discrepancy; an increase is desirable for ESS and ESS/s. }\label{tab:summary}
+\small
+\begin{tabular}{lrrrr}\toprule
+ & \multicolumn{2}{c}{4-mode} & \multicolumn{2}{c}{16-mode}\\
+Metric & 10 & 5000 & 10 & 5000\\\midrule
+NFE & \textbf{-26.9\%} & \textbf{-19.7\%} & \textbf{-20.0\%} & \textbf{-17.5\%} \\
+Sampling time & \textbf{-22.8\%} & -7.8\% & \textbf{-16.0\%} & \textbf{-14.3\%} \\
+Sampling ESS/s & \textbf{+35.5\%} & \textbf{+15.2\%} & +9.3\% & +17.3\% \\
+Direct MMD & \textbf{+35.4\%} & -3.5\% & +10.3\% & \textbf{-3.6\%} \\
+\bottomrule\end{tabular}
+\end{table}
+\subsection{Why might OT help?}
+We examine whether OT changes learned-flow geometry by integrating the four-mode $k_Q=10$ checkpoints from matched reference points. Figure~\ref{fig:geometry} shows smaller spatial detours for OT in all three exploratory seed pairs. Median path lengths were 0.36--0.52\% above the straight-line distance for IID and at most about 0.005\% above it for OT. The production solver also tracks a log-Jacobian and responds to changes in velocity and density along each path, so this position-only diagnostic cannot establish the cause of lower NFE.
+\begin{figure}[H]
+\centering
+\reportfigure{trajectories}
+\caption{Learned trajectories from the frozen four-mode $k_Q=10$ models. Panels A and B show the first 24 matched starts at prespecified seed~0. Color gives flow time, and contours show the target density. Panels C--E show empirical distributions of $100(R-1)$ over 128 matched starts per seed, where $R$ is path length divided by endpoint distance. Solid blue denotes IID-MFM and dashed orange denotes OT-MFM. Points and bars show medians and interquartile ranges.}\label{fig:geometry}
+\end{figure}
+\subsection{Is there a cost to faster sampling?}
+The learned flow does not consistently become more accurate. MMD worsens in one setting, improves in another, and shows no clear difference in the remaining two. A second diagnostic, kernelized Stein discrepancy (KSD), increases in all four settings. Figure~\ref{fig:samples} compares target draws, direct-flow draws, and MH-corrected states from the same checkpoints.
+\begin{figure}[H]
+\centering
+\reportfigure{sample_distributions_corrected}
+\caption{Target, direct-flow, and MH-corrected samples for the $k_Q=10$ checkpoints at seed~0, the first study seed. Each panel shows 4096 points. The target and direct-flow panels use the first 4096 evaluation draws. The corrected panels use the archived discrepancy subset of 256 evenly spaced states from each of 16 chains after 256 burn-in cycles. Within each row the axes and target contours are identical. Contours enclose approximately 50\%, 80\%, and 95\% of target probability mass.}\label{fig:samples}
+\end{figure}
+Direct-flow accuracy is not the same as final MCMC accuracy: MFM uses the flow to make proposals and applies an MH acceptance test. We therefore ran longer frozen chains to check whether the worse direct-flow KSD carries over to the final samples.
+
+\begin{figure}[H]
+\centering
+\reportfigure{accuracy_effects}
+\caption{Direct-flow and MH-corrected KSD U effects in the four settings. Points and bars show paired mean differences and individual 95\% intervals, divided by the corresponding observed IID mean and expressed as percentages. Positive values favor IID. The two stages use different evaluation protocols; these are scaled difference intervals, not confidence intervals for a ratio.}\label{fig:accuracy-effects}
+\end{figure}
+Figure~\ref{fig:accuracy-effects} shows that the large direct-flow KSD increases do not persist in the corrected samples. The corrected KSD U and V differences are unclear in three settings and favor OT in the sixteen-mode 5000 setting. Corrected MMD and mode-weight error show no clear difference in any setting.
+
+Mean maximum coordinate $\hat R$ values are below 1.01 for both methods, although some mode diagnostics remain higher. Mixing results are mixed: minimum coordinate ESS falls by 4.5\% in the sixteen-mode 10 setting, while some four-mode diagnostics improve. See Appendix~\ref{app:long} for the numerical results.
+
+The longer experiment provides no evidence of systematic accuracy degradation after correction. This is not proof of equivalent accuracy or convergence, and the longer runs do not report comparable timing or solver counts.
+\section{Discussion and conclusion}
+Our results distinguish two properties of a learned flow: how accurately it represents the target, and how cheaply it can be used to generate proposals. OT reduces solver work consistently in our experiments, but does not consistently improve direct-flow accuracy. The longer corrected-chain results suggest that worse direct-flow accuracy need not translate into worse final sample accuracy.
+
+There are several limits to this finding. We study only two low-dimensional targets. OT also adds training-time assignment costs, so faster sampling does not guarantee a shorter end-to-end runtime. The trajectory experiment is exploratory, and ten paired seeds provide limited evidence about generalization. Our individual confidence intervals are not adjusted for multiple comparisons. A useful future test would compare the accuracy of MH-corrected estimates at equal sampling time.
+
+In conclusion, replacing independent pairing with OT reduces ODE function evaluations by 17--27\% in all four tested settings and generally makes post-training sampling faster. This is the main finding of our project. The longer-chain experiment finds no systematic loss of corrected sample accuracy, although some mixing diagnostics worsen. OT is therefore a useful way to reduce the cost of using a trained MFM model in these tests, rather than a guarantee of better sampling quality.
+
+\begin{thebibliography}{9}
+\bibitem{mfm} A. Cabezas, L. Sharrock, and C. Nemeth. Markovian Flow Matching: Accelerating MCMC with Continuous Normalizing Flows. \emph{NeurIPS}, 2024.
+\bibitem{lipman} Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel, and M. Le. Flow Matching for Generative Modeling. \emph{ICLR}, 2023.
+\bibitem{tong} A. Tong et al. Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport. \emph{Transactions on Machine Learning Research}, 2024.
+\bibitem{gretton} A. Gretton et al. A Kernel Two-Sample Test. \emph{JMLR}, 13:723--773, 2012.
+\bibitem{liu} Q. Liu, J. Lee, and M. Jordan. A Kernelized Stein Discrepancy for Goodness-of-fit Tests. \emph{ICML}, 2016.
+\end{thebibliography}
+\appendix
+\section{Implementation details and reproducibility}\label{app:config}
+The supplied comparison report identifies the four settings as \texttt{4-mode-k10}, \texttt{4-mode-k5000},\newline \texttt{16-mode-k10} and \texttt{16-mode-k5000}. The IID and OT configurations use the indicated $k_Q$ values, 5000 training iterations, and 128 particles. The four-mode annealing initialization in the modified implementation uses standard deviation 16, whereas the flow reference remains standard Gaussian. The original released script has different training settings and timing scope; it is not used for the main controlled comparison.
+
+The frozen evaluator uses an instrumented replay of the stock solver to count steps and RHS evaluations, checking agreement with proposals and acceptance decisions. Replay time is excluded from sampling time. The supplied README describes JAX 0.4.38 and the count relation $\mathrm{NFE}=2+6S$ for each solve with $S$ attempted steps. The timing provenance is verified for the primary IID/OT comparisons.
+\section{Exploratory geometry protocol}
+We replayed the four-mode $k_Q=10$ checkpoints for prespecified seeds 0, 1 and 1024. We used the first 128 Gaussian starts from each archived direct-flow evaluation key for both methods and saved positions at 101 common times. The position-only replay used float64 Dormand--Prince integration with $\mathrm{rtol}=\mathrm{atol}=10^{-5}$ and a limit of 1000 steps per output interval. For each trajectory we computed
+\begin{equation}
+ R=\frac{\sum_{j=0}^{99}\|x_{(j+1)/100}-x_{j/100}\|}{\|x_1-x_0\|}.
+\end{equation}
+No endpoint displacement fell below the prespecified $10^{-3}$ cutoff. The same first 24 starts are shown for each method. Production NFE is measured for the separate position/log-Jacobian solves. Across the six checkpoints, median endpoint differences from the archived augmented solves were 0.0017--0.0025 in the original coordinates.
+\begin{table}[H]
+\centering
+\caption{Median path-length ratios $R$ and interquartile ranges over the 128 matched starts per seed.}\label{tab:geometry}
+\small
+\begin{tabular}{rrr}\toprule
+Seed & IID-MFM & OT-MFM \\\midrule
+0 & $1.00519\ [1.00272, 1.00893]$ & $1.00005\ [1.00002, 1.00011]$ \\
+1 & $1.00397\ [1.00208, 1.00840]$ & $1.00002\ [1.00001, 1.00009]$ \\
+1024 & $1.00357\ [1.00197, 1.00754]$ & $1.00001\ [1.00000, 1.00005]$ \\
+\bottomrule\end{tabular}
+\end{table}
+\section{Additional formulas and results}
+The instantaneous change of log density is $d\log q_t(x_t)/dt=-\nabla\cdot v_\theta(t,x_t)$. For a proposal density $r(y\mid x)$, the MH acceptance probability is $\min\{1,\pi(y)r(x\mid y)/(\pi(x)r(y\mid x))\}$. For a linear illustrative training path $X_t=(1-t)a+tb$, the velocity is $b-a$; the actual experiments use a shared shrinking-noise path, whose exact formula remains to be confirmed.
+
+The reported ESS is the minimum rank-normalized coordinate bulk ESS. For fixed retained sample count $N$, $\mathrm{ESS}/T=(\mathrm{ESS}/N)(N/T)$. Paired differences $d_i=\mathrm{OT}_i-\mathrm{IID}_i$ have interval $\bar d\pm t_{0.975,9}s_d/\sqrt{10}$. Relative changes divide the mean difference by the IID mean. Seeds, rather than individual solves, are the independent experimental replicates.
+\begin{table}[H]
+\centering
+\caption{Relative change of OT versus IID. Bold values have an individual paired 95\% interval excluding zero. A decrease is desirable for cost and discrepancy; an increase is desirable for ESS and ESS/s. Actual summary data.}\label{tab:full}
+\small
+\begin{tabular}{lrrrr}\toprule
+ & \multicolumn{2}{c}{4-mode} & \multicolumn{2}{c}{16-mode}\\
+Metric & 10 & 5000 & 10 & 5000\\\midrule
+NFE & \textbf{-26.87\%} & \textbf{-19.69\%} & \textbf{-20.02\%} & \textbf{-17.48\%} \\
+ODE attempts & \textbf{-27.13\%} & \textbf{-19.87\%} & \textbf{-20.15\%} & \textbf{-17.59\%} \\
+Sampling time & \textbf{-22.77\%} & -7.80\% & \textbf{-16.03\%} & \textbf{-14.25\%} \\
+Sampling ESS/s & \textbf{+35.46\%} & \textbf{+15.15\%} & +9.28\% & +17.27\% \\
+Min. bulk ESS & +4.74\% & +4.67\% & -7.99\% & +0.44\% \\
+Direct MMD & \textbf{+35.44\%} & -3.53\% & +10.32\% & \textbf{-3.63\%} \\
+Direct KSD U & \textbf{+76.93\%} & \textbf{+94.68\%} & \textbf{+64.44\%} & \textbf{+26.61\%} \\
+Mode weight TV & -10.16\% & -2.90\% & +11.95\% & -11.48\% \\
+\bottomrule\end{tabular}
+\end{table}\section{Supplementary accuracy diagnostics}
+MMD compares expectations in a reproducing kernel Hilbert space \cite{gretton}. KSD uses the target score $s_\pi(x)=\nabla\log\pi(x)$ and a Stein kernel $u_\pi$ \cite{liu}. For direct-flow samples $z_i$, the reported U- and V-statistics use off-diagonal and all pairs, respectively:
+\begin{equation}
+ U=\frac{\sum_{i\ne j}u_\pi(z_i,z_j)}{n(n-1)},\qquad
+ V=\frac{\sum_{i,j}u_\pi(z_i,z_j)}{n^2}.
+\end{equation}
+They estimate the same squared discrepancy. The U-statistic may be negative. Direct-flow MMD uses a unit-length Gaussian RBF kernel, and KSD uses a unit-scale inverse multiquadric kernel. Each diagnostic uses 12800 draws per run. For corrected mixture samples, mode weights are estimated by mean posterior component responsibilities, with TV error $\frac12\sum_j|\hat w_j-w_j|$. These measurements do not establish convergence on their own.
+
+\section{Longer frozen-chain results}\label{app:long}
+The longer accuracy experiment uses 16 chains, 256 burn-in cycles, and 1024 retained cycles per chain, with five local moves per global proposal. The supplied comparison contains ten paired seeds per setting. It does not report comparable NFE, runtime or ESS/s. The tables report OT minus IID. Bold intervals exclude zero in individual, unadjusted comparisons. MMD and KSD use 256 evenly spaced retained states per chain, giving 4096 corrected states per run. Squared MMD uses the off-diagonal RBF estimator and 4096 exact-mixture reference draws shared across methods within a seed. The squared RBF bandwidth is the median squared pair distance among 512 independent target draws. KSD uses the analytic mixture score and the inverse multiquadric kernel with unit scale and power $-1/2$. The chain diagnostics use the full retained windows.
+\begin{table}[H]\centering\small
+\caption{Longer-chain diagnostics: 4-mode, 10.}\begin{tabular}{lrrrr}\toprule
+Metric & IID & OT & Difference & 95\% paired interval \\ \midrule
+MMD & 0.00022204 & 7.1466e-5 & -0.00015057 & [-0.00033102, 2.9874e-5] \\
+KSD U & 0.0011536 & 0.0011654 & 1.1844e-5 & [-0.00017276, 0.00019645] \\
+KSD V & 0.0022238 & 0.0022307 & 6.8419e-6 & [-0.0001801, 0.00019378] \\
+Mode-weight TV & 0.017065 & 0.012488 & -0.0045776 & [-0.0093798, 0.00022451] \\
+Max. coordinate $\hat R$ & 1.0056 & 1.0047 & -0.00089435 & \textbf{[-0.0014081, -0.00038061]} \\
+Max. mode $\hat R$ & 1.0066 & 1.0061 & -0.0005025 & [-0.001235, 0.00023006] \\
+Min. bulk ESS & 2901.3 & 2966 & 64.676 & [-42.928, 172.28] \\
+Min. tail ESS & 9211.2 & 9420.2 & 209.01 & [-76.867, 494.88] \\
+Log-density ESS & 13144 & 13332 & 188.04 & \textbf{[39.088, 337]} \\
+Min. mode ESS & 2399.6 & 2530.3 & 130.62 & \textbf{[23.287, 237.96]} \\
+Min. mode tail ESS & 7139.2 & 6953.9 & -185.29 & [-506.01, 135.43] \\
+Mode switching rate & 0.19792 & 0.20463 & 0.0067021 & \textbf{[0.0034631, 0.0099411]} \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\small
+\caption{Longer-chain diagnostics: 4-mode, 5000.}\begin{tabular}{lrrrr}\toprule
+Metric & IID & OT & Difference & 95\% paired interval \\ \midrule
+MMD & 0.0002018 & 0.0001184 & -8.3392e-5 & [-0.00021847, 5.1684e-5] \\
+KSD U & 0.0011704 & 0.0011298 & -4.0588e-5 & [-0.00016107, 7.9892e-5] \\
+KSD V & 0.002239 & 0.0021915 & -4.7529e-5 & [-0.00016936, 7.4304e-5] \\
+Mode-weight TV & 0.015002 & 0.013177 & -0.001825 & [-0.0051635, 0.0015136] \\
+Max. coordinate $\hat R$ & 1.0051 & 1.0052 & 8.5268e-5 & [-0.00059221, 0.00076275] \\
+Max. mode $\hat R$ & 1.0063 & 1.0067 & 0.00032562 & [-0.00039567, 0.0010469] \\
+Min. bulk ESS & 2965.1 & 2982.2 & 17.039 & [-114.3, 148.38] \\
+Min. tail ESS & 9328.6 & 9217 & -111.58 & [-395.78, 172.62] \\
+Log-density ESS & 13107 & 13392 & 284.97 & \textbf{[44.277, 525.66]} \\
+Min. mode ESS & 2400.5 & 2499.9 & 99.459 & [-2.9485, 201.87] \\
+Min. mode tail ESS & 6907.1 & 7097.2 & 190.15 & [-142.31, 522.62] \\
+Mode switching rate & 0.19551 & 0.20445 & 0.0089443 & \textbf{[0.0045879, 0.013301]} \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\small
+\caption{Longer-chain diagnostics: 16-mode, 10.}\begin{tabular}{lrrrr}\toprule
+Metric & IID & OT & Difference & 95\% paired interval \\ \midrule
+MMD & 0.00020005 & 0.00016141 & -3.8641e-5 & [-0.00034706, 0.00026977] \\
+KSD U & 0.00091474 & 0.0009312 & 1.646e-5 & [-0.00016322, 0.00019614] \\
+KSD V & 0.0019299 & 0.001946 & 1.6075e-5 & [-0.00016722, 0.00019937] \\
+Mode-weight TV & 0.033237 & 0.031294 & -0.001943 & [-0.011036, 0.0071498] \\
+Max. coordinate $\hat R$ & 1.0073 & 1.0074 & 6.0393e-5 & [-0.0016207, 0.0017415] \\
+Max. mode $\hat R$ & 1.0088 & 1.0082 & -0.00059678 & [-0.0028422, 0.0016487] \\
+Min. bulk ESS & 2211.7 & 2111.3 & -100.39 & \textbf{[-177.94, -22.84]} \\
+Min. tail ESS & 3620.9 & 3571.1 & -49.796 & [-342.18, 242.59] \\
+Log-density ESS & 5467 & 5293.5 & -173.53 & [-452.43, 105.38] \\
+Min. mode ESS & 2052.1 & 1981.6 & -70.504 & [-145.33, 4.3188] \\
+Min. mode tail ESS & 2421.1 & 2135.2 & -285.94 & \textbf{[-501.89, -69.979]} \\
+Mode switching rate & 0.33646 & 0.3322 & -0.0042583 & \textbf{[-0.0083276, -0.00018906]} \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\small
+\caption{Longer-chain diagnostics: 16-mode, 5000.}\begin{tabular}{lrrrr}\toprule
+Metric & IID & OT & Difference & 95\% paired interval \\ \midrule
+MMD & 0.00062318 & 0.00069392 & 7.0738e-5 & [-0.00055759, 0.00069907] \\
+KSD U & 0.00097041 & 0.0008137 & -0.00015671 & \textbf{[-0.00028745, -2.5979e-5]} \\
+KSD V & 0.0019817 & 0.0018164 & -0.00016533 & \textbf{[-0.00029741, -3.325e-5]} \\
+Mode-weight TV & 0.043637 & 0.042879 & -0.00075861 & [-0.01093, 0.0094126] \\
+Max. coordinate $\hat R$ & 1.0095 & 1.0097 & 0.0002068 & [-0.0017508, 0.0021644] \\
+Max. mode $\hat R$ & 1.0111 & 1.0105 & -0.00059005 & [-0.0026591, 0.001479] \\
+Min. bulk ESS & 1655.9 & 1673.9 & 18.018 & [-76.11, 112.15] \\
+Min. tail ESS & 3377.6 & 3424.5 & 46.912 & [-256.06, 349.88] \\
+Log-density ESS & 4305.4 & 4376.9 & 71.507 & [-165.65, 308.66] \\
+Min. mode ESS & 1564.4 & 1590.7 & 26.319 & [-66.164, 118.8] \\
+Min. mode tail ESS & 2252.4 & 2414.9 & 162.5 & [-76.43, 401.43] \\
+Mode switching rate & 0.34069 & 0.33941 & -0.0012769 & [-0.0050878, 0.0025341] \\
+\bottomrule\end{tabular}\end{table}
+
+\paragraph{Use of AI.} Generative AI assisted with the figure design, plotting scripts, LaTeX layout, and revision of the report text for this version. Experimental figures are generated from archived records and the prespecified checkpoint replay.
+\end{document}
